@@ -1,1 +1,132 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/#lavori"><link rel="canonical" href="https://slinnova.it/#lavori"><title>SL Innova</title></head><body><a href="/#lavori">I nostri lavori</a></body></html>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SL Innova · Siti e gestionali su misura, per settore</title>
+<meta name="description" content="Entrate nella Via SL Innova: siti e gestionali su misura divisi per settore, da provare dal vivo. Bozza prima del contratto, tempi scritti, saldo alla consegna.">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="SL Innova">
+<meta property="og:title" content="SL Innova · La via dei siti e dei gestionali su misura">
+<meta property="og:description" content="Siti e gestionali divisi per settore: entrate nelle vetrine e provate le demo.">
+<meta property="og:url" content="https://slinnova.it/via/">
+<meta property="og:image" content="https://slinnova.it/assets/img/anteprima-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Via SL Innova di notte, con le vetrine dei negozi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://slinnova.it/via/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icona-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://slinnova-media.slholding00.workers.dev">
+<link rel="preload" href="assets/font/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/via/poster.webp" as="image" fetchpriority="high" media="(min-width: 760px)">
+<link rel="preload" href="assets/via/poster-t.webp" as="image" fetchpriority="high" media="(max-width: 759px)">
+<link rel="stylesheet" href="assets/css/sito.css?v=61">
+<script src="/assets/js/consenso.js?v=1" defer></script>
+</head>
+<body>
+<a class="salta" href="#via">Vai alla via</a>
+
+<div class="caricamento" data-caricamento aria-hidden="true">
+  <img src="assets/img/logo-sl-192.webp" alt="" width="96" height="96">
+  <p>Si accendono le vetrine…</p>
+  <b class="caricamento__perc" data-carica-perc>0%</b>
+  <div class="caricamento__barra"><span data-carica-barra></span></div>
+  <small class="caricamento__testo" data-carica-testo>Prepariamo la via: un'unica attesa, poi si cammina senza pause</small>
+  <button class="caricamento__salta" type="button" data-carica-salta hidden>Entra subito</button>
+</div>
+
+<header class="testata" data-testata>
+  <a class="marchio" href="/" aria-label="Torna al sito SL Innova">
+    <img src="assets/img/logo-sl-192.webp" alt="" width="40" height="40">
+    <span><b>SL INNOVA</b><small>Siti e gestionali su misura</small></span>
+  </a>
+  <button class="bottone-menu" type="button" aria-expanded="false" aria-controls="menu" data-apri-menu>
+    <span class="bottone-menu__linee" aria-hidden="true"></span><span>Menu</span>
+  </button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu completo" hidden data-menu>
+  <div class="menu__dentro">
+    <div class="menu__colonna">
+      <p class="sopratitolo">I settori · entra nella vetrina</p>
+      <ol class="menu__settori" data-menu-settori></ol>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- LA VIA: camminata a scroll fra le vetrine -->
+  <section class="via" id="via" aria-label="La Via SL Innova: scorrete per camminare tra le vetrine dei settori" data-via>
+    <div class="via__palco" data-palco>
+      <canvas class="via__tela" data-tela aria-hidden="true"></canvas>
+      <div class="via__velo" aria-hidden="true"></div>
+      <p class="via__nota-ai">Scene generate con l'intelligenza artificiale</p>
+
+      <div class="via__orologio" aria-hidden="true"><span data-ora>20:00</span></div>
+
+      <div class="via__intro" data-intro>
+        <p class="sopratitolo">Benvenuti nella</p>
+        <h1>Via <em>SL Innova</em></h1>
+        <p class="via__sottotitolo">Siti e gestionali su misura: ogni vetrina porta a un progetto da provare. Scorrete ed entrate.</p>
+        <span class="via__scorri" aria-hidden="true">Scorri</span>
+      </div>
+
+      <div class="via__cartello" data-cartello aria-live="polite">
+        <span class="via__numero" data-numero>01 / 13</span>
+        <span class="via__settore" data-settore-nome></span>
+      </div>
+
+      <a class="via__zona" href="#" target="_blank" rel="noopener" data-zona tabindex="-1" aria-hidden="true"></a>
+
+      <article class="scheda" data-scheda aria-hidden="true" inert>
+        <a class="scheda__anteprima" data-scheda-link target="_blank" rel="noopener"><img class="scheda__img" data-scheda-img alt="" width="1200" height="636"></a>
+        <div class="scheda__testo">
+          <p class="sopratitolo" data-scheda-tipo></p>
+          <h2 data-scheda-titolo></h2>
+          <p data-scheda-frase></p>
+          <div class="scheda__azioni">
+            <a class="bottone bottone--chiaro" data-scheda-apri target="_blank" rel="noopener">Apri il sito</a>
+            <a class="bottone bottone--vetro" data-scheda-tutti href="#settori">Altri progetti</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="via__fine" data-fine>
+        <p class="sopratitolo">In fondo alla via</p>
+        <h2>Lo studio <em>SL Innova</em></h2>
+        <p>Dove nascono i siti delle vetrine e i gestionali che le fanno lavorare.</p>
+      </div>
+
+      <nav class="via__tappe" aria-label="Tappe della via" data-tappe></nav>
+    </div>
+  </section>
+
+  <!-- MENU COMPLETO DEI SETTORI -->
+</main>
+
+<footer class="piede">
+  <div class="contenitore piede__dentro">
+    <img src="assets/img/logo-sl-innova-240.webp" alt="SL Innova" width="120" height="120">
+    <p>Siti di alto livello, software gestionali e automazioni AI, costruiti sui vostri processi.</p>
+    <p class="piede__legale"><span>SL INNOVA</span><br><span>Via della Chiesa 17, 10073 Ciriè (TO)</span><br><span>P.IVA 12885450010</span><br><a href="mailto:info@slinnova.it">info@slinnova.it</a> · <a href="tel:+393889886352">+39 388 988 6352</a><br>I progetti sono realizzati da SL Innova: le demo sono dimostrative, i siti indicati come «Online» sono già pubblicati. Immagini e video della Via sono generati con l'intelligenza artificiale.</p>
+    <p class="piede__legale piede__link"><a href="/privacy.html">Privacy</a> · <a href="/privacy.html#cookie">Cookie</a> · <a href="/privacy.html#cookie" data-preferenze-cookie>Preferenze cookie</a> · <a href="/note-legali.html">Note legali</a></p>
+  </div>
+</footer>
+
+<script>window.SL_MEDIA = "https://slinnova-media.slholding00.workers.dev/";</script>
+<script src="assets/js/dati.js?v=50"></script>
+<script src="assets/via/percorso.js?v=45"></script>
+<script src="assets/via/precarica.js?v=1"></script>
+<script src="assets/js/via.js?v=60"></script>
+<script src="assets/js/sito.js?v=61"></script>
+</body>
+</html>
