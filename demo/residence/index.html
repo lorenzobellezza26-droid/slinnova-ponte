@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" /><meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Residence Oceano — demo SL Innova</title>
+  <meta name="description" content="Anteprima dimostrativa SL Innova: una villa sulla costa atlantica, dal cantiere alle chiavi, guidata dallo scroll." />
+  <link rel="preload" href="assets/font/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/font/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:," /><link rel="stylesheet" href="font.css" />
+  <link rel="stylesheet" href="stile.css" />
+  <link rel="preload" as="image" href="assets/vid/c1-primo.webp" fetchpriority="high" />
+  <meta property="og:title" content="Residence Oceano — demo SL Innova" />
+  <meta property="og:description" content="Dal primo scavo alle chiavi: una villa sulla costa atlantica, da scorrere." />
+  <meta name="theme-color" content="#191512" />
+<style id="sl-demo-css">#sl-demo-badge{position:fixed;left:12px;bottom:12px;z-index:2147483000;font:500 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;color:#f4f1ea;background:rgba(17,17,17,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 12px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sl-demo-badge:hover{background:rgba(17,17,17,.92)}#sl-demo-toast{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:2147483001;max-width:min(92vw,420px);font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#151515;border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}#sl-demo-toast.on{opacity:1}</style><script id="sl-demo-js">(function(){
+var T=null;function toast(m){var t=document.getElementById('sl-demo-toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(T);T=setTimeout(function(){t.classList.remove('on')},3200)}
+var FORM='Questa è una demo: il modulo non invia dati',LINK='Questa è una demo: contatti e link esterni sono disattivati';
+document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();toast(FORM)},true);
+function esterno(h){if(!h)return false;h=String(h);if(/^(#demo|tel:|mai[l]to:|sms:|whatsapp:)/i.test(h))return true;try{var u=new URL(h,location.href);return u.origin!==location.origin&&/^https?:$/.test(u.protocol)}catch(x){return false}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.id==='sl-demo-badge')return;if(esterno(a.getAttribute('href'))){e.preventDefault();e.stopImmediatePropagation();toast(LINK)}},true);
+var wo=window.open;window.open=function(u){if(!u||esterno(u)){toast(LINK);return null}return wo.apply(window,arguments)};
+})();</script></head>
+<body><a id="sl-demo-badge" href="../../#lavori">Demo · progetto SL Innova</a><div id="sl-demo-toast" role="status" aria-live="polite"></div>
+  <a class="salta" href="#progetto">Salta il tour</a>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <main class="contenuto">
+    <section class="manifesto" aria-label="Manifesto">
+      <p>Non mettiamo case sulla costa.<br>Lasciamo che l’<em>Atlantico</em><br>completi il disegno.</p>
+    </section>
+
+    <section id="progetto" class="sezione progetto">
+      <div class="testo rivela">
+        <p class="occhiello">Il progetto</p>
+        <h2>Una villa urbana nella città nuova, a due passi dall’oceano.</h2>
+        <p>Residence Oceano nasce in un quartiere pianificato sulla costa atlantica: strade nuove, servizi e spiaggia a piedi.</p>
+        <p>Tre livelli, giardino con il baobab storico del lotto, piscina rivolta al mare e una terrazza sul tetto all’ombra della pergola.</p>
+      </div>
+      <figure class="foto rivela"><img src="assets/img/villa-aerea.webp" alt="Concept della villa vista dall’alto con piscina, giardino e oceano" loading="lazy" fetchpriority="low"></figure>
+    </section>
+
+    <section class="sezione numeri" aria-label="Numeri del progetto">
+      <div class="griglia-numeri" id="numeri"></div>
+      <p class="nota">Valori dimostrativi del concept.</p>
+    </section>
+
+    <section id="tecnica" class="sezione tecnica">
+      <p class="occhiello rivela">Tecnica costruttiva</p>
+      <h2 class="rivela">Costruita per il clima, documentata strato per strato.</h2>
+      <div class="carte">
+        <article class="carta rivela"><span class="num">01</span><h3>Struttura in cemento armato</h3><p>Telaio a pilastri e solai gettati in opera, controllati a ogni fase di getto.</p></article>
+        <article class="carta rivela"><span class="num">02</span><h3>Involucro che fa ombra</h3><p>Frangisole e laterizio traforato in terracotta: luce filtrata e aria che circola.</p></article>
+        <article class="carta rivela"><span class="num">03</span><h3>Energia dal tetto</h3><p>Impianto fotovoltaico e solare termico integrati nella terrazza.</p></article>
+        <article class="carta rivela"><span class="num">04</span><h3>Acqua che non si spreca</h3><p>Raccolta dell’acqua piovana e riuso per il giardino.</p></article>
+      </div>
+    </section>
+
+    <section id="tipologie" class="sezione tipologie">
+      <p class="occhiello rivela">Tipologie</p>
+      <h2 class="rivela">Scegli come vivere l’Atlantico.</h2>
+      <div class="carte tre">
+        <article class="tipo rivela"><h3>Villa Oceano</h3><p>5 camere · 420 m² · piscina privata</p><a href="#contatti">Prezzo su richiesta</a></article>
+        <article class="tipo rivela"><h3>Appartamento vista oceano</h3><p>3 camere · terrazza · posto auto</p><a href="#contatti">Prezzo su richiesta</a></article>
+        <article class="tipo rivela"><h3>Attico</h3><p>4 camere · tetto giardino · vista 360°</p><a href="#contatti">Prezzo su richiesta</a></article>
+      </div>
+    </section>
+
+    <section id="galleria" class="sezione galleria">
+      <p class="occhiello rivela">Galleria</p>
+      <h2 class="rivela">Dentro Residence Oceano.</h2>
+      <div class="foto-griglia">
+        <figure class="rivela grande"><img src="assets/img/soggiorno.webp" alt="Concept del soggiorno a doppia altezza con vista oceano" loading="lazy" fetchpriority="low"><figcaption>Soggiorno a doppia altezza</figcaption></figure>
+        <figure class="rivela"><img src="assets/img/ingresso.webp" alt="Concept dell’ingresso con portone in legno" loading="lazy" fetchpriority="low"><figcaption>L’ingresso</figcaption></figure>
+        <figure class="rivela"><img src="assets/img/sezione.webp" alt="Concept in sezione con armature, isolamento e impianti" loading="lazy" fetchpriority="low"><figcaption>Com’è costruita</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="cantiere" class="sezione cantiere">
+      <p class="occhiello rivela">Avanzamento del cantiere</p>
+      <h2 class="rivela">Ogni fase, visibile a chi investe.</h2>
+      <ol class="fasi">
+        <li class="rivela"><img src="assets/img/fase-terreno.webp" alt="Terreno con fondazioni" loading="lazy" fetchpriority="low"><div><b>Fase 1</b><h3>Terreno e fondazioni</h3><p>Rilievo, tracciamento e getti di fondazione.</p></div></li>
+        <li class="rivela"><img src="assets/img/fase-struttura.webp" alt="Struttura in cemento armato con gru" loading="lazy" fetchpriority="low"><div><b>Fase 2</b><h3>Struttura</h3><p>Telaio in cemento armato su tre livelli.</p></div></li>
+        <li class="rivela"><img src="assets/img/villa-aerea.webp" alt="Villa finita" loading="lazy" fetchpriority="low"><div><b>Fase 3</b><h3>Finiture e consegna</h3><p>Involucro, impianti, giardino e chiavi.</p></div></li>
+      </ol>
+      <p class="spunto rivela">Nel sito definitivo: area riservata con foto mensili del cantiere e documenti per gli investitori.</p>
+    </section>
+
+    <section id="contatti" class="sezione contatti">
+      <div class="rivela">
+        <p class="occhiello">Contatti</p>
+        <h2>Ricevi la presentazione di Residence Oceano.</h2>
+        <p>Planimetrie, tempi e condizioni: ti rispondiamo noi.</p>
+      </div>
+      <form class="modulo rivela" onsubmit="event.preventDefault(); this.querySelector('.esito').hidden=false;">
+        <label>Nome<input name="nome" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Messaggio<textarea name="messaggio" rows="3"></textarea></label>
+        <button type="submit">Invia richiesta</button>
+        <p class="esito" hidden>Modulo dimostrativo: in questa anteprima nessun messaggio viene inviato.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <p><b>Anteprima dimostrativa realizzata da SL Innova.</b> Progetto non reale: immagini e video sono concept generati con intelligenza artificiale.</p>
+  </footer>
+
+  <a class="wa" id="wa" href="#" aria-label="Scrivici su WhatsApp"><span class="wa-icona" aria-hidden="true"></span><span class="wa-testo">Scrivici su WhatsApp</span></a>
+  <div class="wa-chat" id="wa-chat" aria-hidden="true"><p class="wa-puntini"><i></i><i></i><i></i></p><p class="wa-msg"></p></div>
+
+  <script src="contenuti.js"></script>
+  <script src="scrub-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

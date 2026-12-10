@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pancake &amp; Caffè · demo SL Innova</title>
+<meta name="description" content="Pancake & Caffè: pancake dolci e salati fatti da noi, colazioni, pausa pranzo e aperitivo.">
+<link rel="icon" href="assets/logo/logo.svg">
+<link rel="preload" href="assets/font/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/font-siti.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .oggi { background: var(--navy); padding: clamp(70px, 10vh, 120px) 0; border-radius: 36px 36px 0 0; margin-top: -36px; position: relative; z-index: 2; }
+  .oggi .h2 { color: var(--cream); } .oggi .h2 em { color: var(--gold); } .oggi .eyebrow { color: var(--gold); }
+  .oggi__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
+  .oggi__list { list-style: none; display: grid; gap: 12px; }
+  .oggi__list li { display: flex; align-items: center; gap: 14px; background: rgba(251,243,232,.06); border: 1px solid rgba(251,243,232,.12); border-radius: 18px; padding: 16px 18px; }
+  .oggi__list b { display: block; } .oggi__list small { color: rgba(251,243,232,.65); font-size: 14px; }
+  .oggi__list em { margin-left: auto; font-style: normal; font-family: var(--display); color: var(--gold); white-space: nowrap; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #5fd38d; box-shadow: 0 0 0 4px rgba(95,211,141,.18); flex: none; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(95,211,141,0); } }
+  .oggi__lead { color: rgba(251,243,232,.8); max-width: 460px; }
+  .menu { margin-top: 0; border-radius: 0; }
+  @media (max-width: 860px) { .oggi__grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+</style>
+<style id="sl-demo-css">#sl-demo-badge{position:fixed;left:12px;bottom:12px;z-index:2147483000;font:500 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;color:#f4f1ea;background:rgba(17,17,17,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 12px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sl-demo-badge:hover{background:rgba(17,17,17,.92)}#sl-demo-toast{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:2147483001;max-width:min(92vw,420px);font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#151515;border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}#sl-demo-toast.on{opacity:1}</style><script id="sl-demo-js">(function(){
+var T=null;function toast(m){var t=document.getElementById('sl-demo-toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(T);T=setTimeout(function(){t.classList.remove('on')},3200)}
+var FORM='Questa è una demo: il modulo non invia dati',LINK='Questa è una demo: contatti e link esterni sono disattivati';
+document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();toast(FORM)},true);
+function esterno(h){if(!h)return false;h=String(h);if(/^(#demo|tel:|mai[l]to:|sms:|whatsapp:)/i.test(h))return true;try{var u=new URL(h,location.href);return u.origin!==location.origin&&/^https?:$/.test(u.protocol)}catch(x){return false}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.id==='sl-demo-badge')return;if(esterno(a.getAttribute('href'))){e.preventDefault();e.stopImmediatePropagation();toast(LINK)}},true);
+var wo=window.open;window.open=function(u){if(!u||esterno(u)){toast(LINK);return null}return wo.apply(window,arguments)};
+})();</script></head>
+<body><a id="sl-demo-badge" href="../../#lavori">Demo · progetto SL Innova</a><div id="sl-demo-toast" role="status" aria-live="polite"></div>
+
+<div class="loader" id="loader">
+  <img src="assets/logo/logo-chiaro.svg" alt="" class="loader__logo">
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="Pancake & Caffè, torna su"><img src="assets/logo/logo-chiaro.svg" alt="Pancake & Caffè"></a>
+  <nav class="nav__links">
+    <a href="#oggi">Oggi al banco</a>
+    <a href="#menu">Menu</a>
+    <a href="#crea">Crea il tuo</a>
+    <a href="#visita">Dove siamo</a>
+  </nav>
+  <a class="nav__cta" href="#demo">Chiama</a>
+</header>
+
+<main id="top">
+  <!-- FILM: il pancake reale nel locale. Scorrendo esplode, ruota e cambia gusto -->
+  <section class="film" id="show">
+    <div class="film__stage" id="stage">
+      <canvas id="film" class="film__canvas" aria-label="Il pancake al salmone che si apre e diventa i pancake dolci della casa"></canvas>
+      <div class="film__shade"></div>
+
+      <div class="hero" id="hero">
+        <p class="hero__kicker">Via dell'Esempio 1</p>
+        <h1 class="hero__title">PANCAKE<span>&amp;</span><em>Caffè</em></h1>
+        <p class="hero__sub">Pancake soffici, dolci e salati, fatti da noi. A colazione, a pranzo e all'aperitivo.</p>
+      </div>
+
+      <div class="labels" id="labels"></div>
+
+      <div class="info" id="info">
+        <div class="info__count"><b id="infoNum">01</b><span>/05</span></div>
+        <div class="info__slides">
+          <article class="info__slide"><p class="info__kicker">Salato</p><h2>Salmone, avocado <em>&amp; uovo</em></h2><p>Philadelphia, avocado, salmone affumicato, uovo in camicia, sesamo e salsa teriyaki.</p></article>
+          <article class="info__slide"><p class="info__kicker">Dolce</p><h2>Pistacchio <em>&amp; fragole</em></h2><p>Crema pasticcera, granella di pistacchio, fragole e salsa al pistacchio.</p></article>
+          <article class="info__slide"><p class="info__kicker">Dolce</p><h2>Lotus <em>&amp; banana</em></h2><p>Crema Lotus Biscoff, granella di nocciole, banana e salsa al cioccolato.</p></article>
+          <article class="info__slide"><p class="info__kicker">Dolce</p><h2>Choco <em>Oreo</em></h2><p>Nutella, salsa al cioccolato, Oreo sbriciolato e meringhette.</p></article>
+          <article class="info__slide"><p class="info__kicker">E per chiudere</p><h2>Il <em>Classico</em></h2><p>Sciroppo d'acero, banana, gocce di cioccolato e zucchero a velo.</p></article>
+        </div>
+      </div>
+
+      <ol class="rail" id="rail" aria-hidden="true"><li>Salmone</li><li>Pistacchio</li><li>Lotus</li><li>Oreo</li><li>Classico</li></ol>
+      <div class="scrollhint" id="scrollhint"><span>Scorri: guarda cosa c'è dentro</span><i></i></div>
+
+      <div class="finale__text" id="finaleText">
+        <p class="hero__kicker">made for you</p>
+        <h2>Ora tocca a te <em>sceglierlo.</em></h2>
+        <div class="finale__cta">
+          <a href="#menu" class="btn btn--navy">Guarda il menu</a>
+          <a href="#crea" class="btn btn--glass">Crea il tuo pancake</a>
+        </div>
+      </div>
+      <div class="film__load" id="filmLoad"><i></i></div>
+    </div>
+  </section>
+
+  <section class="oggi" id="oggi">
+    <div class="wrap oggi__grid">
+      <div>
+        <p class="eyebrow">Oggi al banco · aggiornato dal titolare</p>
+        <h2 class="h2">Il pancake <em>del giorno</em></h2>
+        <p class="oggi__lead">Ogni mattina dal telefono: il pancake del giorno, i croissant appena sfornati e la proposta dell'aperitivo. Chi vi cerca lo vede prima di uscire di casa.</p>
+      </div>
+      <ul class="oggi__list">
+        <li><span class="dot"></span><div><b>Pancake del giorno</b><small>Pistacchio &amp; fragole, con fragole fresche</small></div><em>da 6 €</em></li>
+        <li><span class="dot"></span><div><b>Dal forno</b><small>Croissant al burro, farciti e vegani</small></div><em>da 1,70 €</em></li>
+        <li><span class="dot"></span><div><b>Dalle 17:00</b><small>Tagliere della casa di mini pancake gourmet</small></div><em>6 €</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <p class="eyebrow">Il menu</p>
+      <h2 class="h2">Tutto quello che trovi <em>al banco</em></h2>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="tabpanels" id="tabpanels"></div>
+      <p class="note">I nostri prodotti possono contenere allergeni: chiedi al personale e consulta il Libro degli Ingredienti. Prezzi dal menu esposto nel locale.</p>
+    </div>
+  </section>
+
+  <!-- CREA IL TUO -->
+  <section class="crea" id="crea">
+    <div class="wrap crea__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">Crea il tuo pancake</p>
+        <h2 class="h2 h2--light">In 6 passi, <em>come piace a te</em></h2>
+        <ol class="crea__steps" id="creaSteps"></ol>
+      </div>
+      <aside class="crea__card" id="creaCard">
+        <p class="crea__label">La tua creazione</p>
+        <h3 id="creaTitle">Pancake dolce</h3>
+        <ul id="creaList"></ul>
+        <div class="crea__price"><span>Totale</span><b id="creaPrice">6,00 €</b></div>
+        <a class="btn btn--terra" id="creaSend" href="#" target="_blank" rel="noopener">Mandacela su WhatsApp</a>
+        <p class="crea__small">Prezzi del menu esposto. Il totale si conferma al banco.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOTO REALI -->
+  <section class="real">
+    <div class="wrap">
+      <p class="eyebrow">Dal nostro bancone</p>
+      <h2 class="h2">Foto vere, <em>appena serviti</em></h2>
+      <div class="real__grid">
+        <figure class="r1"><img src="assets/foto/pancake-reale-4.webp" alt="Pancake salato con salsa allo yogurt" loading="lazy"><figcaption>Pesto &amp; tacchino</figcaption></figure>
+        <figure class="r2"><img src="assets/foto/mirtilli-reale.webp" alt="Pancake con mirtilli e codette" loading="lazy"><figcaption>Mirtilli e codette</figcaption></figure>
+        <figure class="r3"><img src="assets/foto/zucchine-reale.webp" alt="Pancake zucchine e hummus con rucola" loading="lazy"><figcaption>Zucchine &amp; hummus</figcaption></figure>
+        <figure class="r4"><img src="assets/foto/salmone-reale.webp" alt="Pancake al salmone e avocado servito al banco" loading="lazy"><figcaption>Salmone</figcaption></figure>
+        <figure class="r5"><img src="assets/foto/lotus-banana-reale.webp" alt="Pancake Lotus e banana" loading="lazy"><figcaption>Lotus &amp; banana</figcaption></figure>
+        <figure class="r6"><img src="assets/foto/choco-oreo-reale.webp" alt="Pancake Choco Oreo con meringhette" loading="lazy"><figcaption>Choco Oreo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOVE SIAMO -->
+  <section class="visit" id="visita">
+    <div class="wrap visit__grid">
+      <div class="visit__photo"><img src="assets/foto/locale-interno.webp" alt="Il pancake della casa servito al tavolo (illustrazione del film)" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Vieni a trovarci</p>
+        <h2 class="h2">Via dell'Esempio 1, <em>in centro</em></h2>
+        <ul class="hours">
+          <li><span>Lunedì – Venerdì</span><b>07:00 – 20:00</b></li>
+          <li><span>Sabato</span><b>08:30 – 13:30 · 15:30 – 20:00</b></li>
+          <li><span>Domenica</span><b>Chiuso</b></li>
+        </ul>
+        <p class="visit__rating"><b>5,0</b> su Google · 9 recensioni</p>
+        <div class="visit__cta">
+          <a class="btn btn--navy" href="#demo" target="_blank" rel="noopener">Indicazioni</a>
+          <a class="btn btn--outline" href="#demo">000 000 0000</a>
+          <a class="btn btn--outline" href="#demo" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="assets/logo/logo-chiaro.svg" alt="Pancake & Caffè" class="foot__logo">
+  <p class="foot__tag">made for you</p>
+  <p class="foot__small">Pancake & Caffè · Via dell'Esempio 1</p>
+  <p class="foot__small foot__demo">Demo realizzata da SL Innova con nome, indirizzo e contatti di fantasia. Il filmato iniziale è un'illustrazione generata a partire dal menu; le foto della sezione "Dal nostro bancone" sono reali.</p>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/menu.js"></script>
+<script src="assets/film/clips.js"></script>
+<script src="assets/film.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+{
+ "fps": 24,
+ "fotogrammi": 2496,
+ "tratto": 192,
+ "larghezza": 2560,
+ "altezza": 1440,
+ "soste": [
+  {
+   "settore": "CAFFETTERIA",
+   "slug": "lodovica",
+   "fotogramma": 192,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "BARBER LOUNGE",
+   "slug": "rasoio",
+   "fotogramma": 384,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "GELATERIA",
+   "slug": "artide",
+   "fotogramma": 576,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "RUNNING STORE",
+   "slug": "purple",
+   "fotogramma": 768,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "MACELLERIA",
+   "slug": "bottega",
+   "fotogramma": 960,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "PARRUCCHIERI",
+   "slug": "formisano",
+   "fotogramma": 1152,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "CAFFÈ A TEMA",
+   "slug": "alice",
+   "fotogramma": 1344,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "PUREZA",
+   "slug": "pureza",
+   "fotogramma": 1536,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "SUITE ROMANTICA",
+   "slug": "rustico",
+   "fotogramma": 1728,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "RESIDENCE",
+   "slug": "teranga",
+   "fotogramma": 1920,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "BAR",
+   "slug": "bar",
+   "fotogramma": 2112,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "settore": "HAIR BEAUTY",
+   "slug": "sbbeauty",
+   "fotogramma": 2304,
+   "area": [
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ ],
+ "fine": 2496,
+ "video": {
+  "computer": [
+   {
+    "src": "assets/via/camminata-hd-1.mp4?v=16",
+    "da": 1,
+    "a": 192
+   },
+   {
+    "src": "assets/via/camminata-hd-2.mp4?v=16",
+    "da": 193,
+    "a": 384
+   },
+   {
+    "src": "assets/via/camminata-hd-3.mp4?v=16",
+    "da": 385,
+    "a": 576
+   },
+   {
+    "src": "assets/via/camminata-hd-4.mp4?v=16",
+    "da": 577,
+    "a": 768
+   },
+   {
+    "src": "assets/via/camminata-hd-5.mp4?v=16",
+    "da": 769,
+    "a": 960
+   },
+   {
+    "src": "assets/via/camminata-hd-6.mp4?v=16",
+    "da": 961,
+    "a": 1152
+   },
+   {
+    "src": "assets/via/camminata-hd-7.mp4?v=16",
+    "da": 1153,
+    "a": 1344
+   },
+   {
+    "src": "assets/via/camminata-hd-8.mp4?v=16",
+    "da": 1345,
+    "a": 1536
+   },
+   {
+    "src": "assets/via/camminata-hd-9.mp4?v=16",
+    "da": 1537,
+    "a": 1728
+   },
+   {
+    "src": "assets/via/camminata-hd-10.mp4?v=16",
+    "da": 1729,
+    "a": 1920
+   },
+   {
+    "src": "assets/via/camminata-hd-12.mp4?v=16",
+    "da": 1921,
+    "a": 2112
+   },
+   {
+    "src": "assets/via/camminata-hd-13.mp4?v=16",
+    "da": 2113,
+    "a": 2304
+   },
+   {
+    "src": "assets/via/camminata-hd-14.mp4?v=16",
+    "da": 2305,
+    "a": 2496
+   }
+  ],
+  "telefono": [
+   {
+    "src": "assets/via/camminata-m-1.mp4?v=16",
+    "da": 1,
+    "a": 192
+   },
+   {
+    "src": "assets/via/camminata-m-2.mp4?v=16",
+    "da": 193,
+    "a": 384
+   },
+   {
+    "src": "assets/via/camminata-m-3.mp4?v=16",
+    "da": 385,
+    "a": 576
+   },
+   {
+    "src": "assets/via/camminata-m-4.mp4?v=16",
+    "da": 577,
+    "a": 768
+   },
+   {
+    "src": "assets/via/camminata-m-5.mp4?v=16",
+    "da": 769,
+    "a": 960
+   },
+   {
+    "src": "assets/via/camminata-m-6.mp4?v=16",
+    "da": 961,
+    "a": 1152
+   },
+   {
+    "src": "assets/via/camminata-m-7.mp4?v=16",
+    "da": 1153,
+    "a": 1344
+   },
+   {
+    "src": "assets/via/camminata-m-8.mp4?v=16",
+    "da": 1345,
+    "a": 1536
+   },
+   {
+    "src": "assets/via/camminata-m-9.mp4?v=16",
+    "da": 1537,
+    "a": 1728
+   },
+   {
+    "src": "assets/via/camminata-m-10.mp4?v=16",
+    "da": 1729,
+    "a": 1920
+   },
+   {
+    "src": "assets/via/camminata-m-12.mp4?v=16",
+    "da": 1921,
+    "a": 2112
+   },
+   {
+    "src": "assets/via/camminata-m-13.mp4?v=16",
+    "da": 2113,
+    "a": 2304
+   },
+   {
+    "src": "assets/via/camminata-m-14.mp4?v=16",
+    "da": 2305,
+    "a": 2496
+   }
+  ]
+ },
+ "sequenza": {
+  "passo": 2,
+  "immagini": 1249,
+  "mondo": 64,
+  "computer": "assets/via/seq/via/d/",
+  "telefono": "assets/via/seq/via/t/",
+  "mondi": "assets/via/seq/mondi/",
+  "v": "45",
+  "livelli": {
+   "computer": [
+    "d",
+    "dm",
+    "dl"
+   ],
+   "telefono": [
+    "t",
+    "tm",
+    "tl"
+   ]
+  },
+  "pacchi": "assets/via/pacchi-44/",
+  "perPacco": 32
+ }
+}

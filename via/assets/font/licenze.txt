@@ -1,0 +1,3 @@
+Caratteri usati nel sito, tutti con licenza SIL Open Font License 1.1 (uso commerciale consentito):
+- Bodoni Moda, Inter (variabile, da SL-HOLDING-video/app-reel/public/fonts), Cormorant Garamond 500, Anton, Fraunces 500, Archivo 700, Poppins 600, Playfair Display 500 (sottoinsieme latin da Google Fonts, 23/10/2026).
+Testo della licenza: OFL-inter.txt (identico per tutte le famiglie OFL) e https://openfontlicense.org

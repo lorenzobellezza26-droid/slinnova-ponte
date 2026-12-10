@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagina non trovata · SL Innova</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icona-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/font/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/font/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/sito.css?v=4">
+<link rel="stylesheet" href="/assets/css/servizio.css?v=5">
+<link rel="stylesheet" href="/assets/css/recensioni.css?v=5">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testa">
+  <a class="marca" href="/" aria-label="SL Innova, vai alla home"><img src="/assets/img/logo-sl-192.webp" width="48" height="48" alt=""><span>SL INNOVA</span></a>
+  <nav class="menu" aria-label="Sezioni"><a href="/siti-web-torino/">Siti web</a><a href="/gestionali-su-misura/">Gestionali</a><a href="/menu-qr-ordini-al-tavolo/">QR ai tavoli</a><a href="/automazioni-ai/">Automazioni AI</a><a href="/recensioni/">Recensioni</a></nav>
+  <a class="bottone bottone--nero testa__cta" href="/#contatti">Prenota un confronto</a>
+  <button class="menu-mobile" aria-label="Apri il menu" aria-expanded="false" data-menu><i></i><i></i></button>
+</header>
+<div class="tendina" data-tendina hidden>
+  <nav aria-label="Menu"><a href="/">Home</a><a href="/siti-web-torino/">Siti web</a><a href="/gestionali-su-misura/">Gestionali</a><a href="/menu-qr-ordini-al-tavolo/">QR ai tavoli</a><a href="/automazioni-ai/">Automazioni AI</a><a href="/recensioni/">Recensioni</a><a href="/#contatti">Contatti</a></nav>
+</div>
+<main id="contenuto" class="pagina contenitore">
+  <p class="sopratitolo"><i></i>Errore 404</p>
+  <h1>Questa pagina <em class="argento">non esiste più</em></h1>
+  <p class="attacco">Forse l'indirizzo è cambiato. Da qui potete tornare alla home o vedere i nostri servizi.</p>
+  <div class="azioni"><a class="bottone bottone--nero" href="/">Torna alla home</a><a class="bottone bottone--argento" href="/#lavori">Vedi i lavori</a></div>
+</main>
+<footer class="piede">
+  <div class="contenitore piede__dentro">
+    <a class="marca" href="/"><img src="/assets/img/logo-sl-192.webp" width="40" height="40" alt=""><span>SL INNOVA</span></a>
+    <p class="piede__legale">SL INNOVA · Lorenzo Bellezza e Simona Dolce<br>Via della Chiesa 17, 10073 Ciriè (TO) · P.IVA&nbsp;12885450010<br><a href="mailto:info@slinnova.it">info@slinnova.it</a> · <a href="tel:+393889886352">+39 388 988 6352</a></p>
+    <p class="piede__legale piede__link"><a href="/privacy.html">Privacy</a> · <a href="/privacy.html#cookie">Cookie</a> · <a data-preferenze-cookie href="/privacy.html#cookie">Preferenze cookie</a> · <a href="/note-legali.html">Note legali</a> · <a href="/via/" style="white-space:nowrap">I nostri lavori in 3D</a></p>
+    <p class="piede__legale piede__nota">Le demo dei progetti sono dimostrative e i nomi sono di fantasia, tranne Artide e LG&nbsp;Group. Alcune scene dei video sono generate con l'intelligenza&nbsp;artificiale.</p>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('[data-menu]'),t=document.querySelector('[data-tendina]'),h=document.querySelector('.testa');
+function chiudi(){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Apri il menu');t.hidden=true;document.documentElement.style.overflow='';}
+if(b&&t){b.addEventListener('click',function(){if(b.getAttribute('aria-expanded')==='true'){chiudi();return;}b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Chiudi il menu');t.hidden=false;document.documentElement.style.overflow='hidden';});
+t.addEventListener('click',function(e){if(e.target.closest('a'))chiudi();});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!t.hidden)chiudi();});}
+var s=function(){h.classList.toggle('scesa',scrollY>20)};addEventListener('scroll',s,{passive:true});s();})();
+</script>
+</body>
+</html>

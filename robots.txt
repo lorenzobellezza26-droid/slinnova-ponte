@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slinnova.it/sitemap.xml

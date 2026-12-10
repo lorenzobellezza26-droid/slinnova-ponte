@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caffè Aurora · Cassa · Demo QR ai tavoli di SL Innova</title>
+<meta name="description" content="Demo della cassa del servizio QR ai tavoli di SL Innova: gli ordini dei tavoli arrivano in tempo reale. Locale e ordini di esempio.">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/font/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url(../../assets/font/outfit-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Outfit";src:url(../../assets/font/outfit-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Outfit";src:url(../../assets/font/outfit-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Outfit";src:url(../../assets/font/outfit-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Playfair SL";src:url(../../assets/font/playfair-display.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#0b0c0e;--pannello:#121417;--carta:#181a1e;--carta2:#1d2024;--bordo:#25282d;--bordo2:#30343a;
+  --testo:#eceef1;--sub:#b3b8bf;--tenue:#868b93;
+  --nuovo:#e9b866;--prep:#9fbbe8;--pronto:#88d3a2;
+  --argento:linear-gradient(100deg,#8f949b 0%,#d9dde2 30%,#9a9fa6 55%,#eef0f2 78%,#a3a8ae 100%);
+  --curva:cubic-bezier(.22,1,.36,1);--molla:cubic-bezier(.34,1.56,.64,1);
+  --serif:"Playfair SL",Georgia,serif;--sans:"Outfit",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--testo);font:400 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr;
+  background:radial-gradient(70% 50% at 50% -10%,rgba(255,255,255,.06),transparent 70%),var(--bg)}
+
+/* barra in alto */
+.barra{display:flex;align-items:center;gap:18px;padding:16px 28px;border-bottom:1px solid var(--bordo)}
+.mono{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:#f2eadd;color:#0b0b0c;font:500 21px/1 var(--serif);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #b9a27f}
+.nome b{display:block;font:500 20px/1.1 var(--serif);letter-spacing:.005em}
+.nome small{display:block;margin-top:3px;font:400 13px/1 var(--sans);color:var(--tenue)}
+.vivo{display:inline-flex;align-items:center;gap:9px;margin-left:14px;height:32px;padding:0 14px;border-radius:999px;background:rgba(136,211,162,.08);border:1px solid rgba(136,211,162,.25);font:500 13px/1 var(--sans);color:#bfe8cc}
+.vivo i{width:8px;height:8px;border-radius:50%;background:var(--pronto);animation:vivo 2s infinite}
+@keyframes vivo{0%{box-shadow:0 0 0 0 rgba(136,211,162,.5)}100%{box-shadow:0 0 0 9px rgba(136,211,162,0)}}
+.spazio{flex:1}
+.orologio{text-align:right}
+.orologio b{display:block;font:500 24px/1 var(--sans);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.orologio small{display:block;margin-top:4px;font:400 13px/1 var(--sans);color:var(--tenue)}
+.bollino{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 5px;border-radius:999px;border:1px solid var(--bordo2);font:500 12px/1 var(--sans);letter-spacing:.04em;color:var(--sub);text-decoration:none;margin-left:6px;transition:border-color .3s}
+.bollino:hover{border-color:#50555c}
+.bollino img{width:22px;height:22px;border-radius:50%}
+
+/* numeri del giorno */
+.numeri{display:grid;grid-template-columns:repeat(4,1fr) 300px;gap:16px;padding:14px 28px}
+.numero{padding:14px 18px;border-radius:16px;background:var(--pannello);border:1px solid var(--bordo)}
+.numero small{display:block;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
+.numero b{display:block;margin-top:9px;font:500 26px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.numero span{display:block;margin-top:6px;font:400 13px/1 var(--sans);color:var(--sub)}
+.numero.lampo{animation:lampo .9s var(--curva)}
+@keyframes lampo{30%{border-color:rgba(233,184,102,.6);background:#1a1813}}
+.qr-box{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;border:1px dashed var(--bordo2)}
+.qr-box svg{width:46px;height:46px;flex:none}
+.qr-box b{display:block;font:500 14px/1.3 var(--sans)}
+.qr-box a{display:inline-block;margin-top:4px;font:400 13px/1.3 var(--sans);color:var(--sub);text-underline-offset:3px}
+
+/* colonne */
+.corpo{display:grid;grid-template-columns:repeat(3,1fr) 300px;gap:16px;padding:0 28px 22px;min-height:0}
+.colonna{display:flex;flex-direction:column;min-height:0;border-radius:20px;background:var(--pannello);border:1px solid var(--bordo)}
+.colonna header{display:flex;align-items:center;gap:10px;padding:15px 16px 12px}
+.colonna header i{width:9px;height:9px;border-radius:50%}
+.colonna[data-stato="nuovo"] header i{background:var(--nuovo)}
+.colonna[data-stato="prep"] header i{background:var(--prep)}
+.colonna[data-stato="pronto"] header i{background:var(--pronto)}
+.colonna header h2{font:500 16px/1 var(--sans)}
+.colonna header output{margin-left:auto;min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:var(--carta2);display:grid;place-items:center;font:500 13px/1 var(--sans);color:var(--sub);font-variant-numeric:tabular-nums}
+.colonna header output.batti{animation:batti .5s var(--molla)}
+@keyframes batti{40%{transform:scale(1.25);color:#fff}}
+.lista{flex:1;min-height:0;overflow-y:auto;padding:2px 12px 12px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:#2c2f34 transparent}
+.vuoto{margin:8px 4px;padding:18px;border-radius:14px;border:1px dashed var(--bordo2);font:400 13px/1.4 var(--sans);color:var(--tenue);text-align:center}
+
+.ordine{position:relative;flex:none;padding:12px 14px 11px;border-radius:15px;background:var(--carta);border:1px solid var(--bordo);will-change:transform}
+.ordine::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--c,var(--nuovo))}
+.ordine[data-stato="prep"]{--c:var(--prep)}
+.ordine[data-stato="pronto"]{--c:var(--pronto)}
+.ordine .su{display:flex;align-items:center;gap:8px}
+.ordine .su b{font:600 17px/1 var(--sans)}
+.etichetta-nuovo{height:20px;padding:0 8px;border-radius:999px;background:var(--nuovo);color:#1b1408;font:600 12px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;transform:scale(0);transition:transform .4s var(--molla)}
+.ordine.fresco .etichetta-nuovo{transform:scale(1)}
+.tempo{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--sans);color:var(--sub);font-variant-numeric:tabular-nums}
+.tempo svg{width:14px;height:14px}
+.tempo.lungo{color:#f1a07b}
+.ordine .sub{margin-top:6px;font:400 13px/1 var(--sans);color:var(--tenue)}
+.ordine ul{list-style:none;margin-top:8px;display:grid;gap:4px}
+.ordine li{display:flex;gap:9px;font:400 15px/1.3 var(--sans)}
+.ordine li em{font-style:normal;font-weight:600;min-width:24px;color:#fff}
+.ordine .nota{margin-top:8px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(233,184,102,.1);border:1px solid rgba(233,184,102,.22);font:500 14px/1.3 var(--sans);color:#f3d49c}
+.ordine .nota svg{width:15px;height:15px;flex:none}
+.ordine footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px solid var(--bordo)}
+.ordine footer .tot{font:500 15px/1 var(--sans);font-variant-numeric:tabular-nums}
+.ordine footer .tot small{font:400 13px/1 var(--sans);color:var(--tenue);margin-left:6px}
+.avanza{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:11px;background:#eef0f2;color:#0b0c0e;font:500 14px/1 var(--sans);transition:transform .25s var(--curva),background .25s}
+.avanza:hover{background:#fff}
+.avanza:active{transform:scale(.96)}
+.avanza svg{width:16px;height:16px}
+.ordine[data-stato="pronto"] .avanza{background:transparent;color:var(--testo);box-shadow:inset 0 0 0 1px var(--bordo2)}
+.ordine[data-stato="pronto"] .avanza:hover{box-shadow:inset 0 0 0 1px #555a61}
+.ordine.arriva{animation:arriva .7s var(--curva) both}
+@keyframes arriva{from{opacity:0;transform:translateY(-18px) scale(.97)}to{opacity:1;transform:none}}
+.ordine.fresco{border-color:rgba(233,184,102,.55);box-shadow:0 0 0 1px rgba(233,184,102,.25),0 14px 34px -14px rgba(233,184,102,.35)}
+.ordine.fresco::after{content:"";position:absolute;inset:-1px;border-radius:15px;pointer-events:none;box-shadow:0 0 0 0 rgba(233,184,102,.55);animation:alone 1.4s ease-out 2}
+@keyframes alone{to{box-shadow:0 0 0 12px rgba(233,184,102,0)}}
+.ordine.via{animation:via .5s var(--curva) forwards}
+@keyframes via{to{opacity:0;transform:translateX(24px) scale(.97)}}
+
+/* lato: sala e richieste */
+.lato{display:flex;flex-direction:column;gap:16px;min-height:0}
+.blocco{border-radius:20px;background:var(--pannello);border:1px solid var(--bordo);padding:15px 16px}
+.blocco h2{display:flex;align-items:center;justify-content:space-between;font:500 16px/1 var(--sans)}
+.blocco h2 small{font:400 13px/1 var(--sans);color:var(--tenue)}
+.sala{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tav{position:relative;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--carta);border:1px solid var(--bordo);font:500 15px/1 var(--sans);color:var(--tenue);transition:background .5s,border-color .5s,color .5s}
+.tav[data-s="seduto"]{color:var(--testo);border-color:var(--bordo2);background:var(--carta2)}
+.tav[data-s="nuovo"]{color:#1b1408;background:var(--nuovo);border-color:var(--nuovo)}
+.tav[data-s="prep"]{color:#0e1624;background:var(--prep);border-color:var(--prep)}
+.tav[data-s="pronto"]{color:#0b1a10;background:var(--pronto);border-color:var(--pronto)}
+.tav[data-s="nuovo"]::after{content:"";position:absolute;inset:-1px;border-radius:12px;animation:alone 1.4s ease-out infinite}
+.tav .campana{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#fff;color:#0b0c0e;display:grid;place-items:center;transform:scale(0);transition:transform .45s var(--molla);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.tav .campana svg{width:13px;height:13px}
+.tav.chiama .campana{transform:scale(1)}
+.legenda{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin-top:14px;font:400 12px/1 var(--sans);color:var(--tenue)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:9px;height:9px;border-radius:3px}
+.richieste{flex:1;min-height:0;display:flex;flex-direction:column}
+.richieste ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}
+.chiamata{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:13px;background:var(--carta);border:1px solid var(--bordo)}
+.chiamata.arriva{animation:arriva .6s var(--curva) both}
+.chiamata .ic{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;background:#f2eadd;color:#0b0c0e}
+.chiamata .ic svg{width:17px;height:17px}
+.chiamata div{flex:1;min-width:0}
+.chiamata b{display:block;font:500 14px/1.2 var(--sans)}
+.chiamata small{display:block;font:400 13px/1.2 var(--sans);color:var(--tenue);margin-top:3px}
+.chiamata button{height:32px;padding:0 12px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--bordo2);font:500 13px/1 var(--sans);color:var(--sub);transition:color .2s,box-shadow .2s}
+.chiamata button:hover{color:#fff;box-shadow:inset 0 0 0 1px #555a61}
+.chiamata.fatta{animation:via .45s var(--curva) forwards}
+.nessuna{font:400 13px/1.4 var(--sans);color:var(--tenue);margin-top:12px}
+
+.avviso{position:fixed;z-index:9;top:14px;left:50%;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:14px;background:#f2eadd;color:#141109;font:500 15px/1.3 var(--sans);box-shadow:0 20px 40px -16px rgba(0,0,0,.7);transform:translate(-50%,-160%);transition:transform .6s var(--curva)}
+.avviso.on{transform:translate(-50%,0)}
+.avviso i{width:30px;height:30px;border-radius:9px;background:#0b0c0e;color:var(--nuovo);display:grid;place-items:center}
+.avviso i svg{width:16px;height:16px}
+
+.nota-demo{position:fixed;right:28px;bottom:6px;font:400 12px/1 var(--sans);color:#5d6168}
+
+@media (max-width:1180px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%}
+  .numeri{grid-template-columns:repeat(2,1fr)}
+  .qr-box{grid-column:1/-1}
+  .corpo{grid-template-columns:1fr}
+  .colonna .lista{max-height:none;overflow:visible}
+  .vivo{display:none}
+  .nota-demo{position:static;display:block;padding:0 28px 20px}
+}
+@media (max-width:640px){.barra{flex-wrap:wrap;padding:14px 16px}.numeri,.corpo{padding-inline:16px}.orologio{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="barra">
+    <span class="mono" aria-hidden="true">A</span>
+    <div class="nome"><b>Caffè Aurora</b><small>Cassa · banco e cucina</small></div>
+    <span class="vivo"><i></i>QR attivo su 12 tavoli</span>
+    <span class="spazio"></span>
+    <div class="orologio"><b id="ora">09:42</b><small id="data"></small></div>
+    <a class="bollino" href="../../#lavori"><img src="../../assets/img/logo-sl-192.webp" alt="">Demo · SL Innova</a>
+  </header>
+
+  <section class="numeri" aria-label="Numeri di oggi">
+    <div class="numero" id="nIncasso"><small>Incasso di oggi</small><b>0,00 €</b><span>dal QR e dal banco</span></div>
+    <div class="numero" id="nOrdini"><small>Ordini dal QR</small><b>0</b><span>pagati dal telefono</span></div>
+    <div class="numero" id="nMedio"><small>Scontrino medio</small><b>0,00 €</b><span>per ordine</span></div>
+    <div class="numero" id="nAttesa"><small>Attesa media</small><b>6 min</b><span>dall'ordine al tavolo</span></div>
+    <div class="qr-box">
+      <svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="8" fill="#f2eadd"/><g fill="#0b0c0e"><path d="M7 7h11v11H7zM28 7h11v11H28zM7 28h11v11H7z"/><path d="M10 10h5v5h-5zM31 10h5v5h-5zM10 31h5v5h-5z" fill="#f2eadd"/><path d="M11.5 11.5h2v2h-2zM32.5 11.5h2v2h-2zM11.5 32.5h2v2h-2zM22 8h3v3h-3zM22 14h3v6h-3zM28 22h4v3h-4zM35 22h4v4h-4zM22 24h4v4h-4zM29 29h3v3h-3zM34 33h5v3h-5zM22 33h4v6h-4zM29 36h3v3h-3zM8 22h4v3H8zM15 22h4v3h-4z"/></g></svg>
+      <div><b>Il cliente inquadra il QR del tavolo</b><a href="index.html" target="_blank" rel="noopener">Apri il menu del tavolo 7 ↗</a></div>
+    </div>
+  </section>
+
+  <main class="corpo">
+    <section class="colonna" data-stato="nuovo"><header><i></i><h2>Nuovi</h2><output>0</output></header><div class="lista"></div></section>
+    <section class="colonna" data-stato="prep"><header><i></i><h2>In preparazione</h2><output>0</output></header><div class="lista"></div></section>
+    <section class="colonna" data-stato="pronto"><header><i></i><h2>Pronti</h2><output>0</output></header><div class="lista"></div></section>
+    <aside class="lato">
+      <div class="blocco">
+        <h2>Sala <small>12 tavoli</small></h2>
+        <div class="sala" id="sala"></div>
+        <div class="legenda"><span><i style="background:var(--nuovo)"></i>Nuovo</span><span><i style="background:var(--prep)"></i>In preparazione</span><span><i style="background:var(--pronto)"></i>Pronto</span><span><i style="background:#2c3035;border:1px solid #444"></i>Servito</span></div>
+      </div>
+      <div class="blocco richieste">
+        <h2>Richieste dai tavoli <small id="nRich">0</small></h2>
+        <ul id="richieste"></ul>
+        <p class="nessuna" id="nessuna">Nessuna richiesta: la sala è tranquilla.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+<div class="avviso" id="avviso" role="status"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><span id="avvisoTesto"></span></div>
+<p class="nota-demo">Locale, tavoli e ordini di esempio · pagamenti simulati</p>
+
+<script src="comune.js"></script>
+<script>
+(() => {
+  const { euro, PER_ID, invia, ascolta, leggiCoda } = QR;
+  const $ = (s) => document.querySelector(s);
+  const qs = new URLSearchParams(location.search);
+  const DEMO = qs.get('demo') === '1';
+  const ATTESA = qs.get('attesa') === '1'; // la demo parte solo con QRDEMO.avvia() (per le registrazioni)
+  const NOME = 'sl-qr-aurora';
+  const MIN = 60000;
+
+  /* ---- orologio: in demo è un mattino di servizio, altrimenti l'ora vera ---- */
+  const t0 = Date.now();
+  const BASE_DEMO = (() => { const d = new Date(); d.setHours(9, 42, 0, 0); return d.getTime(); })();
+  const adesso = () => (DEMO ? BASE_DEMO + (Date.now() - t0) : Date.now());
+  const tickOra = () => {
+    const d = new Date(adesso());
+    $('#ora').textContent = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    $('#data').textContent = d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+  tickOra(); setInterval(tickOra, 1000);
+
+  /* ---- stato ---- */
+  const ordini = new Map();
+  const seduti = new Set([2, 6, 10, 8]);
+  const chiamate = [];
+  const stats = { incasso: 386.4, ordini: 41 };
+  const riga = (id, q) => ({ id, nome: PER_ID[id].nome, q, prezzo: PER_ID[id].prezzo });
+  const nuovoOrdine = (o) => ({ ...o, totale: o.righe.reduce((s, r) => s + r.q * r.prezzo, 0) });
+  const SEME = [
+    nuovoOrdine({ id: 'd9', numero: 121, tavolo: 9, righe: [riga('espresso', 2), riga('cornetto', 2)], nota: '', pagamento: 'Wallet', creato: -7.5 * MIN, stato: 'pronto' }),
+    nuovoOrdine({ id: 'd12', numero: 123, tavolo: 12, righe: [riga('bowl', 1), riga('matcha', 1)], nota: 'Matcha con latte di avena', pagamento: 'Carta', creato: -4.2 * MIN, stato: 'prep' }),
+    nuovoOrdine({ id: 'd5', numero: 124, tavolo: 5, righe: [riga('spremuta', 1), riga('saccottino', 2)], nota: '', pagamento: 'Wallet', creato: -2.6 * MIN, stato: 'prep' })
+  ];
+
+  const statiSalvati = (() => { try { return JSON.parse(localStorage.getItem(NOME + '-stati') || '{}'); } catch (e) { return {}; } })();
+  const salvaStato = (id, s) => { if (DEMO) return; statiSalvati[id] = s; try { localStorage.setItem(NOME + '-stati', JSON.stringify(statiSalvati)); } catch (e) {} };
+
+  /* ---- disegno ---- */
+  const colonna = (s) => document.querySelector(`.colonna[data-stato="${s}"] .lista`);
+  const AZIONE = {
+    nuovo: ['Prendi in carico', '<path d="M5 12h14M13 6l6 6-6 6"/>'],
+    prep: ['Segna pronto', '<path d="M5 12.5l4.5 4.5L19 7.5"/>'],
+    pronto: ['Servito al tavolo', '<path d="M4 12h16M6 12a6 6 0 0 1 12 0M12 6V4.5M3 16h18"/>']
+  };
+  const PROSSIMO = { nuovo: 'prep', prep: 'pronto', pronto: 'servito' };
+  const minuti = (o) => Math.max(0, Math.floor((adesso() - o.t) / MIN));
+  const tempoTesto = (o) => { const m = minuti(o); return m < 1 ? 'adesso' : m + ' min'; };
+  const pulisci = (s) => String(s).replace(/[<>&"]/g, '');
+
+  function card(o) {
+    const el = document.createElement('article');
+    el.className = 'ordine'; el.dataset.id = o.id; el.dataset.stato = o.stato;
+    el.innerHTML = `
+      <div class="su"><b>Tavolo ${o.tavolo}</b><span class="etichetta-nuovo">Nuovo</span>
+        <span class="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>${tempoTesto(o)}</span></span></div>
+      <p class="sub">N. ${o.numero} · pagato con ${o.pagamento === 'Carta' ? 'carta' : 'wallet'}</p>
+      <ul>${o.righe.map((r) => `<li><em>${r.q}×</em>${pulisci(r.nome)}</li>`).join('')}</ul>
+      ${o.nota ? `<p class="nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>${pulisci(o.nota)}</p>` : ''}
+      <footer><span class="tot">${euro(o.totale)}<small>${o.righe.reduce((a, r) => a + r.q, 0)} art.</small></span><button class="avanza"></button></footer>`;
+    aggiornaBottone(el, o);
+    el.querySelector('.avanza').addEventListener('click', () => { interagito = true; avanza(o.id); });
+    return el;
+  }
+  function aggiornaBottone(el, o) {
+    const [t, p] = AZIONE[o.stato];
+    el.querySelector('.avanza').innerHTML = `${t}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  }
+  const elOrdine = (id) => document.querySelector(`.ordine[data-id="${id}"]`);
+
+  function conta(anima) {
+    for (const s of ['nuovo', 'prep', 'pronto']) {
+      const out = document.querySelector(`.colonna[data-stato="${s}"] output`);
+      const n = [...ordini.values()].filter((o) => o.stato === s).length;
+      if (out.textContent !== String(n)) { out.textContent = n; if (anima) { out.classList.remove('batti'); out.offsetWidth; out.classList.add('batti'); } }
+      const l = colonna(s); let v = l.querySelector('.vuoto');
+      if (!n && !v) { v = document.createElement('p'); v.className = 'vuoto'; v.textContent = s === 'nuovo' ? 'In attesa di nuovi ordini dai tavoli' : s === 'prep' ? 'Nessun ordine in preparazione' : 'Nessun ordine da portare'; l.appendChild(v); }
+      if (n && v) v.remove();
+    }
+    disegnaSala();
+  }
+
+  // FLIP: le schede si spostano da una colonna all'altra senza salti
+  function flip(fn) {
+    const prima = new Map([...document.querySelectorAll('.ordine')].map((e) => [e, e.getBoundingClientRect()]));
+    fn();
+    for (const [e, r0] of prima) {
+      if (!e.isConnected) continue;
+      const r1 = e.getBoundingClientRect(); const dx = r0.left - r1.left, dy = r0.top - r1.top;
+      if (Math.abs(dx) + Math.abs(dy) < 1) continue;
+      e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 640, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+  }
+
+  function aggiungi(o, { arriva = false, silenzioso = false } = {}) {
+    if (ordini.has(o.id)) return;
+    o = { ...o, t: o.creato };
+    ordini.set(o.id, o);
+    const el = card(o);
+    flip(() => { colonna(o.stato).appendChild(el); conta(arriva); });
+    if (arriva) {
+      el.classList.add('arriva', 'fresco');
+      setTimeout(() => el.classList.remove('fresco'), 6000);
+      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (!silenzioso) {
+        stats.incasso += o.totale; stats.ordini += 1; disegnaNumeri(true);
+        avvisa(`Nuovo ordine · Tavolo ${o.tavolo} · ${euro(o.totale)}`);
+      }
+    }
+  }
+
+  function avanza(id) {
+    const o = ordini.get(id); if (!o) return;
+    const s = PROSSIMO[o.stato]; const el = elOrdine(id);
+    o.stato = s; salvaStato(id, s); invia({ t: 'stato', id, stato: s });
+    if (s === 'servito') {
+      el.classList.add('via');
+      setTimeout(() => { flip(() => { el.remove(); ordini.delete(id); seduti.add(o.tavolo); conta(true); }); }, 420);
+      return;
+    }
+    el.classList.remove('fresco', 'arriva');
+    flip(() => { el.dataset.stato = s; aggiornaBottone(el, o); colonna(s).appendChild(el); conta(true); });
+  }
+
+  /* ---- sala ---- */
+  const sala = $('#sala');
+  sala.innerHTML = Array.from({ length: 12 }, (_, i) => `<div class="tav" data-t="${i + 1}">${i + 1}<span class="campana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/></svg></span></div>`).join('');
+  const PRI = { nuovo: 3, prep: 2, pronto: 1 };
+  function disegnaSala() {
+    for (const el of sala.children) {
+      const t = +el.dataset.t; let s = seduti.has(t) ? 'seduto' : 'libero', p = 0;
+      for (const o of ordini.values()) if (o.tavolo === t && PRI[o.stato] > p) { p = PRI[o.stato]; s = o.stato; }
+      if (el.dataset.s !== s) el.dataset.s = s;
+      el.classList.toggle('chiama', chiamate.some((c) => c.tavolo === t));
+    }
+  }
+
+  /* ---- numeri del giorno ---- */
+  const mostrati = { incasso: 0, ordini: 0 };
+  function disegnaNumeri(anima) {
+    const da = { ...mostrati }, a = { ...stats }, durata = anima ? 900 : 0, t1 = performance.now();
+    if (anima) for (const id of ['nIncasso', 'nOrdini', 'nMedio']) { const e = $('#' + id); e.classList.remove('lampo'); e.offsetWidth; e.classList.add('lampo'); }
+    const passo = (now) => {
+      const k = durata ? Math.min(1, (now - t1) / durata) : 1, f = 1 - Math.pow(1 - k, 3);
+      const inc = da.incasso + (a.incasso - da.incasso) * f, ord = Math.round(da.ordini + (a.ordini - da.ordini) * f);
+      $('#nIncasso b').textContent = euro(inc);
+      $('#nOrdini b').textContent = ord;
+      $('#nMedio b').textContent = euro(a.incasso / a.ordini);
+      if (k < 1) requestAnimationFrame(passo); else Object.assign(mostrati, a);
+    };
+    requestAnimationFrame(passo);
+  }
+
+  /* ---- richieste dai tavoli ---- */
+  function chiamata(c, anima = true) {
+    if (chiamate.some((x) => x.tavolo === c.tavolo && x.tipo === c.tipo)) return;
+    chiamate.push(c);
+    const li = document.createElement('li');
+    li.className = 'chiamata' + (anima ? ' arriva' : ''); li.dataset.tavolo = c.tavolo; li.dataset.tipo = c.tipo;
+    const conto = c.tipo === 'conto';
+    li.innerHTML = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${conto ? '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>' : '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'}</svg></span>
+      <div><b>Tavolo ${c.tavolo} · ${conto ? 'chiede il conto' : 'chiama il cameriere'}</b><small>${conto ? 'Da portare al tavolo' : 'Andare al tavolo'} · adesso</small></div><button>Fatto</button>`;
+    li.querySelector('button').addEventListener('click', () => {
+      interagito = true; li.classList.add('fatta');
+      setTimeout(() => { li.remove(); chiamate.splice(chiamate.indexOf(c), 1); aggiornaRichieste(); }, 430);
+    });
+    $('#richieste').prepend(li);
+    aggiornaRichieste();
+    if (anima) avvisa(`Tavolo ${c.tavolo} · ${conto ? 'chiede il conto' : 'chiama il cameriere'}`);
+  }
+  function aggiornaRichieste() { $('#nRich').textContent = chiamate.length; $('#nessuna').style.display = chiamate.length ? 'none' : ''; disegnaSala(); }
+
+  let tAvv;
+  function avvisa(testo) { $('#avvisoTesto').textContent = testo; const a = $('#avviso'); a.classList.remove('on'); a.offsetWidth; a.classList.add('on'); clearTimeout(tAvv); tAvv = setTimeout(() => a.classList.remove('on'), 2600); }
+
+  /* ---- tempi che scorrono ---- */
+  setInterval(() => { for (const o of ordini.values()) { const e = elOrdine(o.id); if (!e) continue; const t = e.querySelector('.tempo'); t.querySelector('span').textContent = tempoTesto(o); t.classList.toggle('lungo', minuti(o) >= 10); } }, 5000);
+
+  /* ---- ordini veri dalla vista cliente ---- */
+  ascolta((m) => {
+    if (m.t === 'ordine') { const o = { ...m.ordine, creato: adesso() }; aggiungi(o, { arriva: true }); invia({ t: 'ricevuto', id: o.id }); }
+    if (m.t === 'chiamata') chiamata({ tavolo: m.tavolo, tipo: m.tipo });
+  });
+
+  /* ---- avvio ---- */
+  for (const o of SEME) aggiungi({ ...o, creato: adesso() + o.creato });
+  if (!DEMO) {
+    for (const o of leggiCoda()) {
+      const s = statiSalvati[o.id] || 'nuovo';
+      if (s === 'servito' || Date.now() - o.creato > 3 * 60 * MIN) continue;
+      aggiungi({ ...o, stato: s, creato: o.creato }, {});
+      stats.incasso += o.totale; stats.ordini += 1;
+    }
+  }
+  disegnaNumeri(false); aggiornaRichieste(); conta(false);
+
+  /* ---- ?demo=1: ordini che arrivano da soli, per le presentazioni e le registrazioni ---- */
+  let interagito = false;
+  const QRDEMO = window.QRDEMO = {
+    avviato: false,
+    avvia({ auto = true } = {}) {
+      if (this.avviato) return; this.avviato = true;
+      const T = (ms, fn) => setTimeout(fn, ms);
+      const muovi = (id) => { if (auto && !interagito && ordini.has(id)) avanza(id); };
+      T(900, () => aggiungi(nuovoOrdine({ id: 'd7', numero: 125, tavolo: 7, righe: [riga('cappuccino', 2), riga('cornetto', 1)], nota: 'Un cappuccino senza zucchero', pagamento: 'Wallet', creato: adesso(), stato: 'nuovo' }), { arriva: true }));
+      T(3600, () => muovi('d7'));
+      T(5000, () => aggiungi(nuovoOrdine({ id: 'd3', numero: 126, tavolo: 3, righe: [riga('toast', 1), riga('spremuta', 1)], nota: '', pagamento: 'Carta', creato: adesso(), stato: 'nuovo' }), { arriva: true }));
+      T(6400, () => muovi('d12'));
+      T(7800, () => chiamata({ tavolo: 4, tipo: 'conto' }));
+      T(9400, () => muovi('d3'));
+      T(11200, () => muovi('d9'));
+      // poi il servizio continua da solo, con ordini di esempio
+      const PIATTI = ['cappuccino', 'cornetto', 'espresso', 'spremuta', 'saccottino', 'pancake', 'toast', 'matcha', 'bowl', 'acqua'];
+      let num = 127;
+      if (auto) T(14000, function giro() {
+        const att = (s) => [...ordini.values()].filter((o) => o.stato === s).sort((a, b) => a.t - b.t);
+        if (auto && !interagito) {
+          if (att('pronto').length > 1) avanza(att('pronto')[0].id);
+          else if (att('prep').length > 2) avanza(att('prep')[0].id);
+          else if (att('nuovo').length) avanza(att('nuovo')[0].id);
+        }
+        if (ordini.size < 8) {
+          const liberi = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((t) => ![...ordini.values()].some((o) => o.tavolo === t));
+          const t = liberi[Math.floor(Math.random() * liberi.length)];
+          const a = PIATTI[Math.floor(Math.random() * PIATTI.length)], b = PIATTI[Math.floor(Math.random() * PIATTI.length)];
+          const righe = a === b ? [riga(a, 2)] : [riga(a, 1), riga(b, 1)];
+          if (t) aggiungi(nuovoOrdine({ id: 'g' + num, numero: num++, tavolo: t, righe, nota: '', pagamento: Math.random() < .6 ? 'Wallet' : 'Carta', creato: adesso(), stato: 'nuovo' }), { arriva: true });
+        }
+        setTimeout(giro, 6000);
+      });
+    }
+  };
+  if (DEMO && !ATTESA) setTimeout(() => QRDEMO.avvia(), 600);
+})();
+</script>
+</body>
+</html>

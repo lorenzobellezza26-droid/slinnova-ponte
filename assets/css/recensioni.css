@@ -1,0 +1,132 @@
+/* SL Innova · recensioni verificate (pagina pubblica, link privato del cliente, gestione) */
+.rc-come{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;list-style:none}
+.rc-come li{padding:22px 24px;border-radius:20px;background:var(--fondo2);color:var(--testo);font-size:16px}
+.rc-come b{display:block;font:500 13px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--nero);margin-bottom:8px}
+
+.rc-riepilogo{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:48px;align-items:center;margin-top:56px;padding:34px 38px;border-radius:26px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#c4c8ce,#fff 35%,#8d9198 60%,#e6e8eb) border-box}
+.rc-media{display:grid;justify-items:start;gap:8px}
+.rc-media b{font:500 72px/1 var(--serif);letter-spacing:-.02em}
+.rc-media .stelle{font-size:22px}
+.rc-media small{font-size:15px;color:var(--grigio)}
+.rc-voci{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px}
+.rc-voci li{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:14px;font-size:15px;color:var(--testo)}
+.rc-voci b{font-weight:500;text-align:right;color:var(--nero)}
+.barra{height:4px;border-radius:4px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:4px;background:var(--nero)}
+
+.stelle{color:var(--nero);letter-spacing:.08em;font-size:17px;white-space:nowrap}
+.stelle__vuote{color:#9a9ea5}
+.stelle--media{position:relative;display:inline-block}
+.stelle--media .stelle__piene{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--nero)}
+
+.rc-elenco{display:grid;gap:26px;margin-top:40px}
+.rc-scheda{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:34px;padding:28px;border-radius:26px;background:#fff;border:1px solid var(--linea)}
+.rc-progetto{display:flex;flex-direction:column;gap:16px}
+.rc-progetto figure{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--fondo2);display:grid;place-items:center}
+.rc-progetto figure img{width:100%;height:100%;object-fit:cover}
+.rc-progetto__iniziale{font:500 64px/1 var(--serif);color:#b4b8be}
+.rc-progetto small{font:500 12.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--grigio)}
+.rc-progetto h3{font:500 24px/1.2 var(--serif);margin-top:6px}
+.rc-progetto p{color:var(--testo);font-size:15.5px;margin-top:6px}
+.rc-progetto__link{display:inline-block;margin-top:10px;font-weight:500;font-size:15.5px;overflow-wrap:anywhere}
+.rc-testa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.rc-verificata{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--fondo2);font:500 13px/1 var(--sans);color:var(--nero)}
+.rc-quando{margin-top:8px;font-size:14px;color:var(--grigio)}
+.rc-testo{margin-top:16px;color:var(--testo);font-size:17.5px;line-height:1.65;overflow-wrap:anywhere}
+.rc-testo p+p{margin-top:12px}
+.rc-autore{margin-top:16px;font-size:15.5px;color:var(--grigio)}
+.rc-autore b{font-weight:500;color:var(--nero)}
+.rc-dettaglio{margin-top:14px;font-size:15px}
+.rc-dettaglio summary{cursor:pointer;color:var(--grigio);width:max-content}
+.rc-dettaglio ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 22px;margin-top:12px}
+.rc-dettaglio li{display:flex;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--linea);color:var(--testo)}
+.rc-dettaglio li b{font-weight:500;color:var(--nero)}
+.rc-chiama{margin-top:20px;padding:18px 20px;border-radius:18px;background:var(--fondo2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
+.rc-chiama p{font-size:15px;color:var(--testo);max-width:340px}
+.rc-chiama .bottone{font-size:15px;padding:12px 18px;white-space:nowrap;max-width:100%}
+.rc-risposta{margin-top:20px;margin-left:18px;padding:4px 0 4px 20px;border-left:2px solid #b4b8be;color:var(--testo);font-size:16px}
+.rc-risposta__chi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:500;color:var(--nero);margin-bottom:8px}
+.rc-risposta__chi img{width:28px;height:28px;border-radius:50%}
+.rc-risposta__chi time{white-space:nowrap;font-weight:300;color:var(--grigio);font-size:14px}
+.rc-risposta p+p{margin-top:10px}
+.rc-vuoto{margin-top:48px;padding:34px 38px;border-radius:26px;background:var(--fondo2);max-width:820px;font-size:18px;color:var(--testo)}
+.rc-nota{margin-top:40px;font-size:14px;color:var(--grigio);max-width:820px}
+
+/* modulo del cliente e gestione */
+.rc-modulo{max-width:820px}
+.rc-modulo fieldset{border:0;margin-top:40px}
+.rc-modulo legend{font:500 clamp(24px,2.6vw,32px)/1.15 var(--serif);margin-bottom:6px}
+.rc-modulo .aiuto{font-size:15px;color:var(--grigio)}
+.rc-voto{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.rc-voto span{font-weight:500}
+.rc-voto small{grid-column:1;font-size:14px;color:var(--grigio)}
+.rc-voto .scegli{grid-row:1/span 2;grid-column:2}
+.rc-voto--grande{border:0;padding:6px 0;grid-template-columns:1fr}
+.rc-voto--grande .scegli{grid-row:auto;grid-column:1}
+.scegli{display:flex;gap:2px}
+.scegli input{position:absolute;opacity:0;width:1px;height:1px}
+.scegli label{font-size:30px;line-height:1;color:#9a9ea5;cursor:pointer;padding:4px 3px;transition:color .15s,transform .2s var(--curva)}
+.rc-voto--grande .scegli label{font-size:44px}
+.scegli label.acceso{color:var(--nero)}
+.scegli label:hover{transform:scale(1.12)}
+.scegli input:focus-visible+label{outline:2px solid var(--nero);outline-offset:2px;border-radius:6px}
+.campo{display:grid;gap:8px;margin-top:20px}
+.campo>span{font-weight:500}
+.campo small{font-size:14px;color:var(--grigio)}
+.campo input,.campo textarea,.campo select{font:400 17px/1.5 var(--sans);color:var(--nero);padding:14px 16px;border-radius:14px;border:1px solid #cfd2d6;background:#fff;width:100%}
+.campo textarea{min-height:200px;resize:vertical}
+.campo input:focus,.campo textarea:focus,.campo select:focus{outline:2px solid var(--nero);outline-offset:1px;border-color:transparent}
+.conta{justify-self:end;font-size:13px;color:var(--grigio)}
+.scelta-tel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.scelta-tel button{padding:18px;border-radius:16px;border:1.5px solid #cfd2d6;text-align:left;font-size:16px;line-height:1.35;background:#fff}
+.scelta-tel button b{display:block;font-weight:500;margin-bottom:4px}
+.scelta-tel button[aria-pressed="true"]{border-color:var(--nero);box-shadow:0 0 0 1px var(--nero)}
+.spunta{display:flex;flex-wrap:nowrap;gap:12px;align-items:flex-start;margin-top:22px;font-size:15.5px;color:var(--testo)}
+.spunta input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--nero)}
+.rc-avviso{margin-top:22px;padding:16px 20px;border-radius:16px;background:#fff3f1;color:#8a1f11;font-size:16px}
+.rc-ok{margin-top:22px;padding:22px 24px;border-radius:18px;background:#eef7f0;color:#1d5a2c;font-size:17px}
+.rc-invio{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.rc-invio .bottone[disabled]{opacity:.55;pointer-events:none}
+.link-piccolo{font-size:15px;color:var(--grigio);text-decoration:underline;background:none;padding:0}
+.rc-anteprima-progetto{margin-top:30px;max-width:820px;display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:center;padding:20px;border-radius:22px;background:var(--fondo2)}
+.rc-anteprima-progetto figure{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.rc-anteprima-progetto img{width:100%;height:100%;object-fit:cover}
+
+.gs-barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:34px}
+.gs-schede{display:grid;gap:18px;margin-top:24px}
+.gs-scheda{padding:22px 24px;border-radius:20px;border:1px solid var(--linea);background:#fff}
+.gs-scheda h3{font:500 22px/1.2 var(--serif)}
+.gs-stato{display:inline-block;padding:5px 11px;border-radius:999px;font:500 12.5px/1 var(--sans);background:var(--fondo2);margin-left:8px;vertical-align:middle}
+.gs-stato--ok{background:#eef7f0;color:#1d5a2c}
+.gs-scheda .riga{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gs-scheda .bottone{font-size:14.5px;padding:11px 16px}
+.gs-link{margin-top:12px;display:flex;gap:8px}
+.gs-link input{flex:1;min-width:0;font:400 14px/1.4 ui-monospace,Consolas,monospace;padding:10px 12px;border-radius:10px;border:1px solid #cfd2d6;background:var(--fondo2)}
+.gs-recensione{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--fondo2);font-size:15.5px;color:var(--testo)}
+.gs-recensione p+p{margin-top:8px}
+.gs-dialogo{margin:auto;border:0;border-radius:24px;padding:30px;width:min(680px,94vw);max-height:92vh;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.gs-dialogo::backdrop{background:rgba(11,11,12,.45)}
+.gs-dialogo h2{font-size:30px;margin-top:0}
+.due-campi{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+
+@media (max-width:900px){
+  .rc-riepilogo{grid-template-columns:1fr;gap:28px;padding:28px 24px}
+  .rc-voci{grid-template-columns:1fr}
+  .rc-scheda{grid-template-columns:1fr;gap:22px;padding:22px}
+  .rc-come{grid-template-columns:1fr}
+  .rc-dettaglio ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .rc-voci li{grid-template-columns:120px 1fr 30px;gap:10px;font-size:14.5px}
+  .rc-dettaglio ul{grid-template-columns:1fr}
+  .rc-voto{grid-template-columns:1fr}
+  .rc-voto .scegli{grid-row:auto;grid-column:1}
+  .scelta-tel,.due-campi{grid-template-columns:1fr}
+  .rc-anteprima-progetto{grid-template-columns:1fr}
+  .rc-risposta{margin-left:4px;padding-left:14px}
+  .scegli label{font-size:34px;padding:4px}
+  .rc-voto--grande .scegli label{font-size:42px}
+}
+
+.rc-num{white-space:nowrap}
+main.pagina{min-height:calc(100vh - 220px)}
