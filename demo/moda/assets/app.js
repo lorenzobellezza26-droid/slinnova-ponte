@@ -351,12 +351,12 @@
       ombra.hidden = v;
       /* l'insegna Atelier si accende sulla parete quando si entra */
       const sw = P.iw * pw, sy = Math.max(py + P.iy * ph, (testa ? Math.max(0, testa.getBoundingClientRect().bottom - Math.max(0, palco.getBoundingClientRect().top)) : 64) + 0.4 * sw); /* mai sotto la testata (iPad in piedi) */
-      fissa(insF, P.iw * Pw); sposta(insF, px + P.ix * pw, sy, r, true); insF.style.opacity = ss(0.74, 0.94, u).toFixed(3);
-      baseF.style.opacity = ss(0.28, 0.4, u).toFixed(3);
+      fissa(insF, P.iw * Pw); sposta(insF, px + P.ix * pw, sy, r, true); insF.style.opacity = quasiZero(ss(0.74, 0.94, u)).toFixed(3);
+      baseF.style.opacity = quasiZero(ss(0.28, 0.4, u)).toFixed(3);
       /* i capi arrivano uno alla volta dall'alto, con un riflesso d'oro quando si posano */
       let luce = 0;
       capiF.forEach((im, i) => { const q = ss(0.4 + 0.1 * i, 0.5 + 0.1 * i, u); luce = Math.max(luce, Math.sin(Math.PI * q));
-        im.style.opacity = q.toFixed(3); im.style.transform = `translateY(${(-(1 - q) * 5).toFixed(2)}%)`; });
+        im.style.opacity = quasiZero(q).toFixed(3); im.style.transform = `translateY(${(-(1 - q) * 5).toFixed(2)}%)`; });
       /* il riflesso cambia a scatti di un decimo: ogni cambio ridisegna il manichino, cosi' sono pochi */
       const lq = Math.round(luce * 10) / 10, fl = lq > 0 ? `drop-shadow(0 0 ${(9 * lq).toFixed(1)}px rgba(227,196,126,${(0.35 * lq).toFixed(2)}))` : "none";
       if (manF._f !== fl) { manF._f = fl; manF.style.filter = fl; }
@@ -365,9 +365,13 @@
     const passo = () => {
       dest = progresso(); const d = dest - t; t = Math.abs(d) < 0.0005 ? dest : t + d * 0.2;
       misura(); disegna();
-      if (t !== dest) requestAnimationFrame(passo); else attivo = false;
+      if (t !== dest) requestAnimationFrame(passo); else { attivo = false; riposo(); }
     };
-    function sveglia() { if (!attivo) { attivo = true; requestAnimationFrame(passo); } }
+    /* a riposo i livelli del finale tornano normali e si ridisegnano nitidi alla misura vera;
+       appena si scorre tornano livelli della scheda video (classe "in-moto") */
+    let tRiposo = 0;
+    const riposo = () => { clearTimeout(tRiposo); tRiposo = setTimeout(() => film.classList.remove("in-moto"), 180); };
+    function sveglia() { clearTimeout(tRiposo); if (!film.classList.contains("in-moto")) film.classList.add("in-moto"); if (!attivo) { attivo = true; requestAnimationFrame(passo); } }
     /* densita' dello schermo che cambia (finestra spostata su un altro monitor, zoom): il canvas si rimisura subito */
     const segui = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { misura(); disegnato = -1; sveglia(); segui(); }, { once: true }); segui();
     /* rotazione o finestra che cambia forma: si passa all'altra serie di fotogrammi allo stesso punto del film */

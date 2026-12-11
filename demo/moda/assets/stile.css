@@ -51,7 +51,7 @@ h3{font-size:20px;line-height:1.25}
 .demo .wrap{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
 .demo a{color:var(--oro2)}
 .annuncio{background:var(--oro);color:#141008;text-align:center;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px}
-.top{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.95);border-bottom:1px solid var(--linea2)} /* niente sfocatura dietro: sopra il film costava ogni fotogramma */
+.top{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(19,17,14,.93),rgba(15,13,11,.93));border-bottom:1px solid var(--linea2)} /* niente sfocatura dietro (sopra il film costava ogni fotogramma): tono caldo fisso al suo posto */
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
 .marchio{display:flex;align-items:center;gap:12px}
 .marchio img{width:52px;height:52px}
@@ -505,18 +505,21 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .film .sipario{opacity:0}
 .film .look{display:none}
 .film .portale{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:clip}
-.portale .oblo{position:absolute;border-radius:50%;overflow:hidden;will-change:transform}
-.portale .dentro{position:absolute;background:#0a0a0a;will-change:transform}
-.portale .stanza{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
+.portale .oblo{position:absolute;border-radius:50%;overflow:hidden}
+.portale .dentro{position:absolute;background:#0a0a0a}
+.portale .stanza{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat}
 .portale .ombra{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.72),rgba(10,10,10,.28) 38%,rgba(10,10,10,0) 56%)}
 .portale .ombra[hidden]{display:none}
-.film .insegna-f{position:absolute;left:0;top:0;height:auto;transform:translate(-50%,-50%);pointer-events:none;will-change:transform,opacity}
-.film .man-finale{position:absolute;left:0;top:0;aspect-ratio:638/1400;transform:translate(-50%,-50%);will-change:transform}
+/* livelli della scheda video solo mentre si scorre: a riposo il finale si ridisegna nitido */
+.film.in-moto .portale .stanza,.film.in-moto .portale .oblo,.film.in-moto .portale .dentro,.film.in-moto .man-finale{will-change:transform}
+.film.in-moto .insegna-f,.film.in-moto .marchio{will-change:transform,opacity}
+.film .insegna-f{position:absolute;left:0;top:0;height:auto;transform:translate(-50%,-50%);pointer-events:none}
+.film .man-finale{position:absolute;left:0;top:0;aspect-ratio:638/1400;transform:translate(-50%,-50%)}
 .film .man-finale img{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .film .anello{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;overflow:visible}
 .film .anello circle{fill:none;stroke:var(--oro)}
 .film .anello .a1{stroke:#d2aa5c}
-.film .marchio{position:absolute;left:0;top:0;height:auto;transform:translate(-50%,-50%);opacity:0;pointer-events:none;filter:drop-shadow(0 0 24px rgba(201,162,74,.35));will-change:transform,opacity}
+.film .marchio{position:absolute;left:0;top:0;height:auto;transform:translate(-50%,-50%);opacity:0;pointer-events:none;filter:drop-shadow(0 0 24px rgba(201,162,74,.35))}
 .film .tappa[data-t="0.975-1"] .wrap{position:relative;z-index:2}
 
 /* camerino vero 21/11 (Lorenzo): parete a listelli neri con i faretti e il tappeto di juta (clip Veo ferma), insegna Atelier accesa
