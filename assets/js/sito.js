@@ -71,11 +71,12 @@
       '<li><div><b>Toast farcito</b><small>Prosciutto e formaggio</small></div><span class="agg">+</span></li></ul><div class="paga">Invia l\'ordine e paga</div></div>';
   }
   /* scena fotorealistica (Veo) con le animazioni vere dentro gli schermi; su telefono la versione verticale se c'è */
+  var VR = "20261211"; /* versione dei video della sezione Lavori: cambiarla quando si sostituisce un video */
   function reale(w) {
     var p = "assets/video/real/" + w.id, mob = w.realeM && matchMedia("(max-width: 700px)").matches ? "-m" : "";
     if (fermo) return '<div class="reale"><img src="' + p + mob + '.webp" alt="' + esc(w.titolo) + '"></div>';
     var did = w.didascalie ? '<p class="didascalia" data-didascalia aria-hidden="true"><b></b><span></span></p>' : "";
-    return '<div class="reale' + (w.film ? " reale--film" : "") + '"><video src="' + p + mob + '.mp4" poster="' + p + mob + '.webp" autoplay muted loop playsinline preload="auto" aria-label="' + esc(w.titolo) + '"></video>' + did + "</div>";
+    return '<div class="reale' + (w.film ? " reale--film" : "") + '"><video src="' + p + mob + '.mp4?v=' + VR + '" poster="' + p + mob + '.webp?v=' + VR + '" autoplay muted loop playsinline preload="auto" aria-label="' + esc(w.titolo) + '"></video>' + did + "</div>";
   }
   /* didascalie del film QR: testo vero sopra il video, sincronizzato col tempo del video (nitido a ogni misura) */
   var didGiro = null;
