@@ -200,29 +200,59 @@
     /* telefono: si parte con la targa vera in vista (taglio a destra) e si scivola dolcemente al centro della porta */
     const fm = k => { const x = Math.min(1, k / 64); return 0.5 + 0.5 * (1 - x * x * (3 - 2 * x)); };
     const eVerticale = () => innerHeight > innerWidth;
-    let verticale = eVerticale(), cartella = verticale ? "m" : "d", giro = 0, img = [];
+    let verticale = eVerticale(), cartella = verticale ? "m" : "d", giro = 0;
     let t = 0, dest = 0, disegnato = -1, attivo = false;
     const ordine = [], visto = new Set();
     [16, 8, 4, 2, 1].forEach(s => { for (let i = 0; i < n; i += s) if (!visto.has(i)) { visto.add(i); ordine.push(i); } });
     if (!visto.has(n - 1)) ordine.push(n - 1);
-    const ok = i => img[i] && img[i].complete && img[i].naturalWidth;
-    let coda = 0, inVolo = 0, decodificati = new Set();
-    /* i primi fotogrammi si decodificano subito al caricamento, non al primo scorrimento */
-    const decodifica = i => { if (ok(i) && !decodificati.has(i)) { decodificati.add(i); img[i].decode().catch(() => {}); } };
+    /* fluidita' (12/12/2026, come LG Group): i fotogrammi arrivano compressi (fetch) e si decodificano FUORI dal thread
+       principale con createImageBitmap, gia' alla misura del canvas, solo attorno alla posizione e prima nel verso dello
+       scorrimento. Si disegna sempre un fotogramma gia' pronto: nessuna decodifica dentro il fotogramma disegnato. */
+    const DIM = { d: [1920, 1068], m: [1080, 1908] };
+    const DAVANTI = 10, DIETRO = 3, LIBERA = 40;
+    let file = [], bmp = new Map(), misBmp = "", kCor = 0, verso = 1, decInCorso = 0;
+    const ok = i => { const b = bmp.get(i); return !!b && b !== "in"; };
+    let coda = 0, inVolo = 0;
     const carica = () => {
       while (inVolo < 6 && coda < ordine.length) {
-        const i = ordine[coda++], im = new Image(), g = giro; inVolo++;
-        im.onload = () => { if (g !== giro) return; inVolo--; if (i <= 12) decodifica(i); if (i === 0) film.classList.add("pronta"); disegnato = -1; sveglia(); carica(); };
-        im.onerror = () => { if (g !== giro) return; inVolo--; carica(); };
-        im.src = `assets/film/${cartella}/f${String(i).padStart(3, "0")}.webp`; img[i] = im;
+        const i = ordine[coda++], g = giro; inVolo++;
+        fetch(`assets/film/${cartella}/f${String(i).padStart(3, "0")}.webp`)
+          .then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
+          .then(b => { if (g === giro) file[i] = b; }, () => {})
+          .then(() => { if (g !== giro) return; inVolo--; decodifiche(); carica(); });
       }
     };
-    const prepara = k => { for (let d = -4; d <= 10; d++) { const i = k + d; if (i >= 0 && i < n) decodifica(i); } };
+    /* misura a cui serve il fotogramma: quella con cui si disegna (mai piu' grande dell'originale) */
+    const dimensione = () => { const W = c.width, H = c.height, [iw, ih] = DIM[cartella]; let w, h;
+      if (verticale && iw > ih && ih * W / iw < H) { w = W; h = ih * W / iw; } else { const s = Math.max(W / iw, H / ih); w = iw * s; h = ih * s; }
+      if (w > iw) { w = iw; h = ih; } return [Math.max(1, Math.round(w)), Math.max(1, Math.round(h))]; };
+    function decodifiche() {
+      const [w, h] = dimensione(), m = cartella + w + "x" + h;
+      if (m !== misBmp) { bmp.forEach(b => { if (b !== "in") b.close(); }); bmp = new Map(); misBmp = m; }
+      /* il piu' vicino gia' pronto resta sempre: e' quello che si vede finche' arrivano gli altri */
+      const tieni = vicino(kCor);
+      bmp.forEach((b, i) => { if (b !== "in" && i !== tieni && Math.abs(i - kCor) > LIBERA) { b.close(); bmp.delete(i); } });
+      while (decInCorso < 3) {
+        let scelto = -1;
+        for (let d = 0; d <= DAVANTI && scelto < 0; d++) for (const v of d ? [verso, -verso] : [1]) {
+          if (v === -verso && d > DIETRO) continue; const i = kCor + v * d;
+          if (i >= 0 && i < n && file[i] && !bmp.has(i)) { scelto = i; break; } }
+        /* rete lenta: se vicino non c'e' ancora nulla di pronto, si decodifica il file arrivato piu' vicino */
+        if (scelto < 0) { const t0 = vicino(kCor);
+          if (t0 < 0 || Math.abs(t0 - kCor) > 16) for (let d = 0; d < n && scelto < 0; d++) for (const i of [kCor + d, kCor - d]) if (i >= 0 && i < n && file[i] && !bmp.has(i)) { scelto = i; break; } }
+        if (scelto < 0) return;
+        const i = scelto, g = giro, mm = misBmp; decInCorso++; bmp.set(i, "in");
+        createImageBitmap(file[i], { resizeWidth: w, resizeHeight: h, resizeQuality: "high" })
+          .then(b => { if (g !== giro || mm !== misBmp) { b.close(); return; } bmp.set(i, b); if (!film.classList.contains("pronta") && i === 0) film.classList.add("pronta"); disegnato = -1; sveglia(); },
+                () => { if (g === giro && mm === misBmp) bmp.delete(i); })
+          .then(() => { decInCorso--; decodifiche(); });
+      }
+    }
     const vicino = i => { for (let d = 0; d < n; d++) { if (ok(i - d)) return i - d; if (ok(i + d)) return i + d; } return -1; };
     const misura = () => { const dpr = Math.min(devicePixelRatio || 1, 2.5), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; disegnato = -1; } };
     /* in verticale (telefono, iPad in piedi) il fotogramma sta intero in larghezza, sotto la testata: formato cinema, testo sul fondo scuro.
        in orizzontale copre lo schermo e il taglio segue il soggetto del fotogramma (insegna e porta, poi tavolo, poi camerino) */
-    const copri = (im, k) => { const W = c.width, H = c.height, iw = im.naturalWidth, ih = im.naturalHeight, dpr = W / c.clientWidth;
+    const copri = (im, k) => { const W = c.width, H = c.height, [iw, ih] = DIM[cartella], dpr = W / c.clientWidth;
       if (verticale && iw > ih && ih * W / iw < H) { const h = ih * W / iw, y = Math.min(H - h, sotto * dpr); ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, W, H); ctx.drawImage(im, 0, y, W, h); return; }
       const s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s, f = cartella === "d" ? (fuochi[k] || 0.5) : fm(k);
       const x = (W - w) * f; ctx.drawImage(im, x, (H - h) / 2, w, h); };
@@ -234,7 +264,9 @@
     const testa = $(".top"), palco = $(".palco", film); let sotto = 0;
     const disegna = () => {
       /* il film occupa lo scorrimento fino a FINE; poi, come nel film di Purple, il negozio si allarga e lascia il posto al look */
-      const k = Math.round(Math.min(1, t / FINE) * (n - 1)), a = ok(k) ? k : vicino(k); prepara(k);
+      const k = Math.round(Math.min(1, t / FINE) * (n - 1));
+      if (k !== kCor) { verso = k > kCor ? 1 : -1; kCor = k; decodifiche(); }
+      const a = ok(k) ? k : vicino(k);
       const u = Math.max(0, (t - FINE) / (1 - FINE)); palco.style.setProperty("--u", u.toFixed(3)); finale(u);
       const s2 = verticale && testa ? Math.max(0, Math.round(testa.getBoundingClientRect().bottom - palco.getBoundingClientRect().top)) : 0; if (s2 !== sotto) { sotto = s2; disegnato = -1; allinea(); }
       barra.style.transform = `scaleX(${t})`; film.classList.toggle("avviata", t > 0.002);
@@ -242,7 +274,7 @@
       if (corr && t > FINE + 0.004 && +corr.dataset.t.split("-")[0] < FINE) corr = null; /* telefono: durante l'oblo' nessun testo sotto */
       tappe.forEach(el => { const [da, a2] = el.dataset.t.split("-").map(Number); el.classList.toggle("su", verticale ? el === corr : t >= da && t <= a2); });
       if (a < 0 || a === disegnato) return; disegnato = a;
-      ctx.imageSmoothingQuality = "high"; copri(img[a], a);
+      ctx.imageSmoothingQuality = "high"; copri(bmp.get(a), a);
     };
     /* finale: il marchio Atelier compare sulla tenda del camerino, si apre come un oblo' e dentro il manichino si veste;
        poi l'anello si allarga oltre lo schermo e si e' nel camerino (carta da parati del logo, come la sezione sotto) */
@@ -254,7 +286,26 @@
                      m: { src: "assets/img/camerino-parete-9x16.webp", w: 1080, h: 1920, tx: 0.526, ty: 0.91, ix: 0.2, iy: 0.5, iw: 0.3 } };
     const ss = (a, b, x) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
     let ultimoU = -1;
-    if (portale) Object.values(PARETE).forEach(P => { const im = new Image(); im.src = P.src; });
+    if (portale) Object.values(PARETE).forEach(P => { const im = new Image(); im.src = P.src; im.decode().catch(() => {}); });
+    /* pronti in anticipo: oblo', marchio e anello restano sempre disegnati, all'1% di opacita' e grandi pochi pixel,
+       cosi' la scheda video li prepara al caricamento e non nel momento in cui si entra in camerino (prima: scatto di 0,15 s) */
+    const quasiZero = x => Math.max(0.01, x);
+    /* fluidita' (12/12/2026): la parete del camerino, il manichino, l'insegna e il marchio hanno una misura fissa e si
+       muovono solo con transform (lavoro della scheda video); prima cambiavano misura a ogni fotogramma e la parete
+       da 1920 px si ridisegnava ogni volta, con blocchi fino a 0,3 s */
+    let stanza = null, ombra = null, oblo = null, dentro = null;
+    if (portale) {
+      stanza = document.createElement("div"); stanza.className = "stanza";
+      ombra = document.createElement("div"); ombra.className = "ombra";
+      /* l'oblo' e' un cerchio vero (bordo arrotondato) che si ingrandisce con transform; dentro, il camerino resta fermo
+         con la scala opposta. Prima era un clip-path ridisegnato a ogni fotogramma: il costo maggiore del finale. */
+      oblo = document.createElement("div"); oblo.className = "oblo";
+      dentro = document.createElement("div"); dentro.className = "dentro";
+      dentro.append(stanza, ombra, ...portale.children); oblo.append(dentro); portale.append(oblo);
+    }
+    const fissa = (el, w, h) => { const k = w.toFixed(1) + "x" + (h == null ? "" : h.toFixed(1));
+      if (el._k !== k) { el._k = k; el.style.width = w.toFixed(1) + "px"; if (h != null) el.style.height = h.toFixed(1) + "px"; } };
+    const sposta = (el, x, y, sc, centro) => { el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)${centro ? " translate(-50%,-50%)" : ""} scale(${sc.toFixed(4)})`; };
     /* centro della tenda del camerino nell'ultimo fotogramma, in coordinate dello schermo */
     const tenda = () => {
       const W = c.clientWidth, H = c.clientHeight, d = cartella === "d", iw = d ? 1920 : 1080, ih = d ? 1068 : 1908;
@@ -271,13 +322,18 @@
       const Rm = R0 * (0.78 + 0.22 * p1), Rmax = Math.hypot(W, H) * 1.05, R = Rm + (Rmax - Rm) * e * e;
       sip.style.opacity = (0.55 * p1 + 0.45 * e).toFixed(3);
       /* l'oblo' e la carta da parati: si apre dentro il marchio, poi si allarga a tutto schermo */
-      portale.style.clipPath = `circle(${(R * pd).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
-      portale.style.visibility = pd > 0 ? "visible" : "hidden";
+      const B = Rmax, sc = Math.max(0.002, (R * pd) / B), kk = [cx, cy, B, W, H].map(x => x.toFixed(1)).join();
+      if (oblo._k !== kk) { oblo._k = kk;
+        oblo.style.cssText = `left:${(cx - B).toFixed(1)}px;top:${(cy - B).toFixed(1)}px;width:${(2 * B).toFixed(1)}px;height:${(2 * B).toFixed(1)}px`;
+        dentro.style.left = (B - cx).toFixed(1) + "px"; dentro.style.top = (B - cy).toFixed(1) + "px";
+        dentro.style.width = W + "px"; dentro.style.height = H + "px"; dentro.style.transformOrigin = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`; }
+      oblo.style.transform = `scale(${sc.toFixed(5)})`; dentro.style.transform = `scale(${(1 / sc).toFixed(5)})`;
+      portale.style.visibility = "visible"; oblo.style.opacity = R * pd > 0.5 ? "1" : "0.01";
       portale.style.setProperty("--gx", cx + "px"); portale.style.setProperty("--gy", cy + "px");
       /* il marchio vero: compare sulla tenda, poi la scritta svanisce e resta l'anello d'oro */
-      const lw = 2 * Rm / 0.98;
-      marchio.style.cssText = `width:${lw.toFixed(1)}px;left:${cx.toFixed(1)}px;top:${cy.toFixed(1)}px;opacity:${(p1 * (1 - ss(0.26, 0.4, u))).toFixed(3)}`;
-      anello.style.opacity = (pd * (1 - ss(0.74, 0.86, u))).toFixed(3);
+      fissa(marchio, 2 * R0 / 0.98); sposta(marchio, cx, cy, Rm / R0, true);
+      marchio.style.opacity = quasiZero(p1 * (1 - ss(0.26, 0.4, u))).toFixed(3);
+      anello.style.opacity = quasiZero(pd * (1 - ss(0.74, 0.86, u))).toFixed(3);
       cerchi.forEach((k, i) => { k.setAttribute("cx", cx.toFixed(1)); k.setAttribute("cy", cy.toFixed(1)); k.setAttribute("r", (R * (i ? 0.949 : 1)).toFixed(1)); k.style.strokeWidth = ((i ? 0.0128 : 0.0255) * Rm).toFixed(2) + "px"; });
       /* il manichino: prima dentro l'oblo', poi al suo posto nel camerino */
       /* la parete del camerino a fine corsa: copre lo schermo (computer) o la parte alta (telefono, il testo sta sul nero sotto) */
@@ -286,21 +342,24 @@
       if (v) { Pw = W * 1.06; Ph = Pw * P.h / P.w; fx = W / 2; fy = H * 0.37; }
       else { const k = Math.max(W / P.w, H / P.h); Pw = P.w * k; Ph = P.h * k; fx = (W - Pw) / 2 + P.tx * Pw; fy = (H - Ph) / 2 + P.ty * Ph - 0.458 * fh; }
       const mx = cx + (fx - cx) * e, my = cy + (fy - cy) * e, mh = 1.74 * R0 + (fh - 1.74 * R0) * e;
-      manF.style.cssText = `left:${mx.toFixed(1)}px;top:${my.toFixed(1)}px;height:${mh.toFixed(1)}px`;
+      const r = mh / fh;
+      fissa(manF, fh * 638 / 1400, fh); sposta(manF, mx, my, r, true);
       /* la stanza segue il manichino: stessa scala, il tappeto sempre sotto i suoi piedi */
-      const r = mh / fh, pw = Pw * r, ph = Ph * r, px = mx - P.tx * pw, py = my + 0.458 * mh - P.ty * ph;
-      const pos = `${px.toFixed(1)}px ${py.toFixed(1)}px/${pw.toFixed(1)}px ${ph.toFixed(1)}px no-repeat`;
-      portale.style.background = (v ? "" : "linear-gradient(90deg,rgba(10,10,10,.72),rgba(10,10,10,.28) 38%,rgba(10,10,10,0) 56%),")
-        + `linear-gradient(180deg,#0a0a0a,rgba(10,10,10,0) 7%,rgba(10,10,10,0) 84%,#0a0a0a) ${pos},url(${P.src}) ${pos},#0a0a0a`;
+      const pw = Pw * r, ph = Ph * r, px = mx - P.tx * pw, py = my + 0.458 * mh - P.ty * ph;
+      if (stanza._src !== P.src) { stanza._src = P.src; stanza.style.backgroundImage = `linear-gradient(180deg,#0a0a0a,rgba(10,10,10,0) 7%,rgba(10,10,10,0) 84%,#0a0a0a),url(${P.src})`; }
+      fissa(stanza, Pw, Ph); sposta(stanza, px, py, r, false);
+      ombra.hidden = v;
       /* l'insegna Atelier si accende sulla parete quando si entra */
       const sw = P.iw * pw, sy = Math.max(py + P.iy * ph, (testa ? Math.max(0, testa.getBoundingClientRect().bottom - Math.max(0, palco.getBoundingClientRect().top)) : 64) + 0.4 * sw); /* mai sotto la testata (iPad in piedi) */
-      insF.style.cssText = `width:${sw.toFixed(1)}px;left:${(px + P.ix * pw).toFixed(1)}px;top:${sy.toFixed(1)}px;opacity:${ss(0.74, 0.94, u).toFixed(3)}`;
+      fissa(insF, P.iw * Pw); sposta(insF, px + P.ix * pw, sy, r, true); insF.style.opacity = ss(0.74, 0.94, u).toFixed(3);
       baseF.style.opacity = ss(0.28, 0.4, u).toFixed(3);
       /* i capi arrivano uno alla volta dall'alto, con un riflesso d'oro quando si posano */
       let luce = 0;
       capiF.forEach((im, i) => { const q = ss(0.4 + 0.1 * i, 0.5 + 0.1 * i, u); luce = Math.max(luce, Math.sin(Math.PI * q));
         im.style.opacity = q.toFixed(3); im.style.transform = `translateY(${(-(1 - q) * 5).toFixed(2)}%)`; });
-      manF.style.filter = luce > 0.02 ? `drop-shadow(0 0 ${(9 * luce).toFixed(1)}px rgba(227,196,126,${(0.35 * luce).toFixed(2)}))` : "none";
+      /* il riflesso cambia a scatti di un decimo: ogni cambio ridisegna il manichino, cosi' sono pochi */
+      const lq = Math.round(luce * 10) / 10, fl = lq > 0 ? `drop-shadow(0 0 ${(9 * lq).toFixed(1)}px rgba(227,196,126,${(0.35 * lq).toFixed(2)}))` : "none";
+      if (manF._f !== fl) { manF._f = fl; manF.style.filter = fl; }
     }
     const progresso = () => { const r = film.getBoundingClientRect(), corsa = r.height - innerHeight; return Math.min(1, Math.max(0, -r.top / corsa)); };
     const passo = () => {
@@ -315,8 +374,9 @@
     const cambiaFormato = () => {
       const v = eVerticale(); disegnato = -1; ultimoU = -1; allinea(); /* esame 9: il finale si ricalcola se lo schermo ruota */
       if (v !== verticale) {
-        verticale = v; cartella = v ? "m" : "d"; giro++; img = []; coda = 0; inVolo = 0; decodificati = new Set();
-        const k = Math.round(Math.min(1, progresso() / FINE) * (n - 1));
+        verticale = v; cartella = v ? "m" : "d"; giro++; file = []; coda = 0; inVolo = 0; decInCorso = 0;
+        bmp.forEach(b => { if (b !== "in") b.close(); }); bmp = new Map(); misBmp = "";
+        const k = Math.round(Math.min(1, progresso() / FINE) * (n - 1)); kCor = k;
         ordine.sort((x, y) => (x === k ? -1 : y === k ? 1 : 0));
         carica(); allinea();
       }
@@ -326,6 +386,8 @@
     addEventListener("resize", cambiaFormato);
     addEventListener("orientationchange", cambiaFormato);
     misura(); allinea(); carica(); sveglia();
+    /* la misura del canvas cambia (finestra, zoom): i fotogrammi pronti si rifanno alla nuova misura */
+    addEventListener("resize", () => { misura(); decodifiche(); });
   }
 
   /* ---------- camerino componibile: i capi scelti vestono il manichino ---------- */

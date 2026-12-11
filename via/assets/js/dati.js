@@ -39,7 +39,7 @@ window.SL_DATI = {
       progetti: [
         { tipo: "Sito", titolo: "Gelateria e pasticceria artigianale", img: "gelateria",
           testo: "Un percorso immersivo tra laboratorio, frutta modellata e banco, con la richiesta per ordinare una torta a portata di clic.",
-          versioni: [{ nome: "Avanzato", url: "https://artide-anteprima-sl.bnballoggi.chatgpt.site/avanzato/" }] }
+          versioni: [{ nome: "Avanzato", url: "https://gelatiartide.it/" }] }
       ]
     },
     {

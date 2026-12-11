@@ -8,7 +8,7 @@ window.SL = {
       testo: "Un racconto a scorrimento porta dentro il laboratorio di Artide; poi i gusti di oggi, il banco e l'ordine da ritirare in negozio.",
       punti: ["Film a scorrimento dal fuori al laboratorio", "Gusti e banco del giorno sempre aggiornati", "Ordine su WhatsApp e ritiro in negozio"],
       pc: "assets/video/artide-pc.webp", tel: "assets/video/artide-tel.webp", video: "assets/video/artide",
-      link: "https://artide-anteprima-sl.bnballoggi.chatgpt.site/avanzato/", linkTesto: "Apri il sito di Artide"
+      link: "https://gelatiartide.it/", linkTesto: "Apri il sito di Artide"
     },
     {
       id: "moda", reale: true, tipo: "sito", etichetta: "Sito · Moda uomo",
