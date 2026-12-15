@@ -1,3 +1,5 @@
+/* stelle giallo oro (scelta di Lorenzo, 11/12/2026) */
+:root{--oro-stelle:#E3A800}
 /* SL Innova · recensioni verificate (pagina pubblica, link privato del cliente, gestione) */
 .rc-come{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;list-style:none}
 .rc-come li{padding:22px 24px;border-radius:20px;background:var(--fondo2);color:var(--testo);font-size:16px}
@@ -14,10 +16,10 @@
 .barra{height:4px;border-radius:4px;background:var(--linea);overflow:hidden}
 .barra i{display:block;height:100%;border-radius:4px;background:var(--nero)}
 
-.stelle{color:var(--nero);letter-spacing:.08em;font-size:17px;white-space:nowrap}
+.stelle{color:var(--oro-stelle);letter-spacing:.08em;font-size:17px;white-space:nowrap}
 .stelle__vuote{color:#9a9ea5}
 .stelle--media{position:relative;display:inline-block}
-.stelle--media .stelle__piene{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--nero)}
+.stelle--media .stelle__piene{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--oro-stelle)}
 
 .rc-elenco{display:grid;gap:26px;margin-top:40px}
 .rc-scheda{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:34px;padding:28px;border-radius:26px;background:#fff;border:1px solid var(--linea)}
@@ -67,7 +69,7 @@
 .scegli input{position:absolute;opacity:0;width:1px;height:1px}
 .scegli label{font-size:30px;line-height:1;color:#9a9ea5;cursor:pointer;padding:4px 3px;transition:color .15s,transform .2s var(--curva)}
 .rc-voto--grande .scegli label{font-size:44px}
-.scegli label.acceso{color:var(--nero)}
+.scegli label.acceso{color:var(--oro-stelle)}
 .scegli label:hover{transform:scale(1.12)}
 .scegli input:focus-visible+label{outline:2px solid var(--nero);outline-offset:2px;border-radius:6px}
 .campo{display:grid;gap:8px;margin-top:20px}
@@ -130,3 +132,19 @@
 
 .rc-num{white-space:nowrap}
 main.pagina{min-height:calc(100vh - 220px)}
+
+/* link unico: campo trappola per i programmi automatici, fuori dallo schermo */
+.rc-esca{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* link unico: servizi a scelta multipla, ognuno con la sua spiegazione */
+.rc-servizi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}
+.rc-servizio{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #cfd2d6;border-radius:14px;background:#fff;cursor:pointer}
+.rc-servizio input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--nero)}
+.rc-servizio b{display:block;font:500 16px/1.3 var(--sans);color:var(--nero)}
+.rc-servizio small{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--grigio)}
+.rc-servizio:has(input:checked){border-color:var(--nero);box-shadow:inset 0 0 0 1px var(--nero)}
+@media (max-width:640px){.rc-servizi{grid-template-columns:1fr}}
+.rc-modulo [hidden]{display:none!important}
+/* slinnova.it servito dal ponte: spazio riservato mentre le recensioni arrivano dal Worker (niente salti della pagina) */
+.rc-attesa{min-height:150px}
+.rc-vuoto__link{margin-top:14px}

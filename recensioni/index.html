@@ -26,7 +26,8 @@
 <link rel="preload" href="/assets/font/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/sito.css?v=4">
 <link rel="stylesheet" href="/assets/css/servizio.css?v=5">
-<link rel="stylesheet" href="/assets/css/recensioni.css?v=5">
+<link rel="preconnect" href="https://slinnova.slholding00.workers.dev" crossorigin>
+<link rel="stylesheet" href="/assets/css/recensioni.css?v=11">
 <script src="/assets/js/consenso.js?v=1" defer></script>
 </head>
 <body>
@@ -50,7 +51,12 @@
     <li><b>Parole del cliente</b>Voti e testo li scrive solo il cliente, che può correggerli o ritirarli. Noi non possiamo cambiarli: possiamo solo rispondere in pubblico.</li>
     <li><b>Chiedete a loro</b>Chi ha voluto lascia il proprio numero: potete chiamarlo e chiedergli direttamente com'è andata.</li>
   </ul>
-<div class="rc-vuoto"><p>Stiamo raccogliendo le prime recensioni dei clienti con cui abbiamo lavorato. Le troverete qui appena le scrivono.</p></div>
+<div data-recensioni-zona aria-live="polite">
+<div class="rc-vuoto rc-attesa" data-recensioni-vive><p class="rc-attesa__testo">Stiamo caricando le recensioni…</p>
+<noscript><style>.rc-attesa{min-height:0}.rc-attesa__testo{display:none}</style><p>Per vedere le recensioni attivate JavaScript, oppure <a href="https://slinnova.slholding00.workers.dev/recensioni/">aprite l'elenco qui</a>.</p></noscript>
+</div>
+</div>
+<script src="/assets/js/recensioni-vive.js?v=3" defer></script>
   <p class="rc-nota">Pubblichiamo tutte le recensioni che i clienti ci inviano. Ne togliamo una solo se contiene offese, dati personali di altre persone o contenuti illeciti, e in quel caso lo diciamo a chi l'ha scritta. Le recensioni sono pubblicate con il consenso di chi le ha scritte. Il numero di telefono compare solo se il cliente lo ha scelto. Per togliere una recensione basta usare lo stesso link personale o scrivere a <a href="mailto:info@slinnova.it">info@slinnova.it</a>.</p>
 </main>
 <footer class="piede">
